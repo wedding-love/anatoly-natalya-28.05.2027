@@ -10,6 +10,9 @@
   
   <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Caveat:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Marck+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
 
+  <!-- Pageclip stylesheet -->
+  <link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen">
+
   <style>
     * {
       margin: 0;
@@ -1091,6 +1094,27 @@
       margin-top: 6px;
     }
 
+    /* ============ СКРЫТИЕ АРТЕФАКТОВ PAGECLIP ============ */
+    .pageclip-overlay,
+    .pageclip-thankyou,
+    .pageclip-form--success,
+    .pageclip-form__success,
+    div[data-pageclip-target="thankyou"],
+    div[data-pageclip-target="overlay"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        position: static !important;
+    }
+
     /* ============ АДАПТИВ ============ */
     @media (max-width: 480px) {
       .first-content { padding: 50px 14px 16px; }
@@ -1287,7 +1311,7 @@
       </div>
       <div class="location-name fade-up-item delay-2">Wooden Villa</div>
       <div class="location-address fade-up-item delay-3">Узлесная ул., 58,<br>агрогородок Колодищи</div>
-      <a href="https://yandex.by/maps/org/wooden_villa/1475842676/?ll=27.808558%2C53.950369&mode=search&sctx=ZAAAAAgBEAAaKAoSCXmu78NBjjtAES%2F6CtKM80pAEhIJVpkprb8l2j8Rd9uF5jqNxj8iBgABAgMEBSgKOABAnQFIAWoCdWGdAc3MzD2gAQCoAQC9AURq%2FVjCAQX0pN6%2FBYICUVdvb2RlbiBWaWxsYSwg0KPQt9C70LXRgdC90LDRjyDRg9C7LiwgNTgsINCw0LPRgNC%2B0LPQvtGA0L7QtNC%2BLog0JrQvtC70L7QtNC40YnQuIoCAJICBjE3MDgxNZoCDGRlc2t0b3AtbWFwcw%3D%3D&sll=27.808558%2C53.950369&sspn=0.012767%2C0.005499&text=Wooden%20Villa%2C%20Узлесная%20ул.%2C%2058%2C%20агрогородок%20Колодищи&z=17" target="_blank" rel="noopener" class="location-btn fade-up-item delay-4">Показать на карте</a>
+      <a href="https://yandex.by/maps/org/wooden_villa/1475842676/?ll=27.808558%2C53.950369&mode=search&sctx=ZAAAAAgBEAAaKAoSCXmu78NBjjtAES%2F6CtKM80pAEhIJVpkprb8l2j8Rd9uF5jqNxj8iBgABAgMEBSgKOABAnQFIAWoCdWGdAc3MzD2gAQCoAQC9AURq%2FVjCAQX0pN6%2FBYICUVdvb2RlbiBWaWxsYSwg0KPQt9C70LXRgdC90LDRjyDRg9C7LiwgNTgsINCw0LPRgNC%2B0LvQvtGA0L7QtNC%2BLog0JrQvtC70L7QtNC40YnQuIoCAJICBjE3MDgxNZoCDGRlc2t0b3AtbWFwcw%3D%3D&sll=27.808558%2C53.950369&sspn=0.012767%2C0.005499&text=Wooden%20Villa%2C%20Узлесная%20ул.%2C%2058%2C%20агрогородок%20Колодищи&z=17" target="_blank" rel="noopener" class="location-btn fade-up-item delay-4">Показать на карте</a>
     </div>
   </section>
 
@@ -1370,9 +1394,7 @@
       <div class="final-title fade-up-item delay-1">Анкета гостя</div>
       <div class="final-subtitle fade-up-item delay-2">Пожалуйста, подтвердите своё присутствие до 30 апреля 2027. Это поможет нам в организации праздника!</div>
 
-      <form class="final-form fade-up-item delay-3" id="guestForm" action="https://formspree.io/f/xrppppyv" method="POST">
-        <input type="hidden" name="_subject" value="Ответ на свадебное приглашение — 28.05.2027">
-
+      <form class="final-form fade-up-item delay-3" id="guestForm" action="https://send.pageclip.co/PaRFzLKqvhWdX0KHkMCKeuMNyODntfPO/Answers" method="POST">
         <div class="form-group">
           <label class="form-label" for="field-name">Имя и фамилия</label>
           <input id="field-name" type="text" name="name" class="form-input" placeholder="Введите имя и фамилию" required>
@@ -1458,6 +1480,9 @@
     </div>
   </section>
 </main>
+
+<!-- Pageclip JS -->
+<script src="https://s.pageclip.co/v1/pageclip.js" charset="utf-8"></script>
 
 <script>
   (function() {
