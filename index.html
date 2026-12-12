@@ -1094,6 +1094,33 @@
       margin-top: 6px;
     }
 
+    /* ============ КАСТОМНОЕ СООБЩЕНИЕ ОБ УСПЕХЕ ============ */
+    #formSuccess {
+      display: none;
+      text-align: center;
+      padding: 40px 10px;
+      width: 100%;
+    }
+    #formSuccess.is-visible { display: block; }
+    #formSuccess h3 {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: clamp(1.8rem, 5.5vw, 2.4rem);
+      color: #f9f6f0;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+    #formSuccess p {
+      font-family: "Bad Script", cursive;
+      font-weight: 400;
+      font-size: clamp(1.05rem, 4vw, 1.4rem);
+      color: rgba(249, 246, 240, 0.92);
+      line-height: 1.7;
+      letter-spacing: 0.4px;
+    }
+
     /* ============ СКРЫТИЕ АРТЕФАКТОВ PAGECLIP ============ */
     .pageclip-overlay,
     .pageclip-thankyou,
@@ -1394,7 +1421,11 @@
       <div class="final-title fade-up-item delay-1">Анкета гостя</div>
       <div class="final-subtitle fade-up-item delay-2">Пожалуйста, подтвердите своё присутствие до 30 апреля 2027. Это поможет нам в организации праздника!</div>
 
-      <form class="final-form fade-up-item delay-3" id="guestForm" action="https://send.pageclip.co/PaRFzLKqvhWdX0KHkMCKeuMNyODntfPO/Answers" method="POST">
+      <form class="final-form fade-up-item delay-3 pageclip-form"
+            id="guestForm"
+            action="https://send.pageclip.co/PaRFzLKqvhWdX0KHkMCKeuMNyODntfPO/Answers"
+            method="POST">
+
         <div class="form-group">
           <label class="form-label" for="field-name">Имя и фамилия</label>
           <input id="field-name" type="text" name="name" class="form-input" placeholder="Введите имя и фамилию" required>
@@ -1447,8 +1478,14 @@
           <textarea id="field-allergies" name="allergies" class="form-textarea" placeholder="Например: орехи, лактоза…"></textarea>
         </div>
 
-        <button type="submit" class="submit-btn">Отправить</button>
+        <button type="submit" class="submit-btn pageclip-form__submit"><span>Отправить</span></button>
       </form>
+
+      <!-- Кастомное сообщение об успехе (вне формы) -->
+      <div id="formSuccess">
+        <h3>Спасибо!</h3>
+        <p>Ваш ответ принят.<br>Мы вас очень ждём!</p>
+      </div>
 
       <div class="date-marquee-wrapper fade-up-item delay-4">
         <div class="date-marquee">
@@ -1534,46 +1571,39 @@
     setAppHeight();
   })();
 
+  /* ============ ФОРМА: Pageclip + кастомное сообщение об успехе ============ */
   (function() {
-    const form = document.getElementById('guestForm');
-    if (!form) return;
+    const guestForm = document.getElementById('guestForm');
+    const formSuccess = document.getElementById('formSuccess');
 
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
+    if (guestForm && formSuccess) {
+      let handled = false;
 
-      const name = form.querySelector('input[name="name"]').value.trim();
-      const attendance = form.querySelector('input[name="attendance"]:checked');
-      if (!name || !attendance) {
-        alert('Пожалуйста, заполните имя и выберите вариант присутствия');
-        return;
+      function showSuccess() {
+        if (handled) return;
+        handled = true;
+        guestForm.style.display = 'none';
+        formSuccess.classList.add('is-visible');
+        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
 
-      const btn = form.querySelector('.submit-btn');
-      const originalText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Отправка…';
-
-      try {
-        const data = new FormData(form);
-        const response = await fetch(form.action, {
-          method: 'POST',
-          body: data,
-          headers: { 'Accept': 'application/json' }
-        });
-
-        if (response.ok) {
-          alert('Спасибо! Ваш ответ сохранён. Ждём вас на свадьбе!');
-          form.reset();
-        } else {
-          alert('Не удалось отправить форму. Пожалуйста, попробуйте ещё раз или свяжитесь с нами по телефону.');
+      // Основной слушатель — событие Pageclip
+      guestForm.addEventListener('pageclip-form-submit', function(e) {
+        if (e.detail && e.detail.success) {
+          showSuccess();
         }
-      } catch (err) {
-        alert('Ошибка соединения. Проверьте интернет и попробуйте снова.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = originalText;
-      }
-    });
+      });
+
+      // Fallback — MutationObserver на случай, если Pageclip заменит/поменяет что-то
+      const observer = new MutationObserver(() => {
+        if (guestForm.classList.contains('pageclip-form--success') ||
+            guestForm.classList.contains('pageclip-form__success')) {
+          showSuccess();
+          observer.disconnect();
+        }
+      });
+      observer.observe(guestForm, { attributes: true, childList: true, subtree: true });
+    }
   })();
 
   /* ============ ТАЙМЕР ОБРАТНОГО ОТСЧЁТА ============ */
