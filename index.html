@@ -1,1668 +1,1269 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes, shrink-to-fit=no">
-  <title>Наконец-то мы женимся | Свадебное приглашение</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
-  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Caveat:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Marck+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
-
-  <!-- Pageclip stylesheet -->
-  <link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      overflow-wrap: break-word;
-      word-wrap: break-word;
-    }
-
-    html, body {
-      min-height: 100%;
-      min-height: -webkit-fill-available;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-      height: 100%;
-      background-color: #f9f6f0;
-    }
-
-    body {
-      background-color: #f9f6f0;
-      font-family: "Bad Script", "Cormorant Garamond", cursive;
-      font-weight: 400;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding: 0;
-      color: #3a161e;
-      overflow-x: hidden;
-      margin: 0;
-    }
-
-    img { max-width: 100%; height: auto; }
-
-    .invitation-card {
-      background-color: #f9f6f0;
-      width: 100%;
-      max-width: 620px;
-      min-height: 100vh;
-      min-height: 100dvh;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      margin: 0 auto;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .invitation-card::-webkit-scrollbar { display: none; width: 0; height: 0; }
-
-    .fade-up-item {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 1s cubic-bezier(0.2, 0.9, 0.4, 1), transform 1s cubic-bezier(0.2, 0.9, 0.4, 1);
-      will-change: transform, opacity;
-    }
-    .fade-up-item.revealed { opacity: 1; transform: translateY(0); }
-
-    .hero-fade {
-      opacity: 0;
-      transform: translateY(50px) scale(0.95);
-      transition: opacity 1.2s cubic-bezier(0.2, 0.9, 0.4, 1), transform 1.2s cubic-bezier(0.2, 0.9, 0.4, 1);
-      will-change: transform, opacity;
-    }
-    .hero-fade.revealed { opacity: 1; transform: translateY(0) scale(1); }
-
-    .delay-1 { transition-delay: 0.1s; }
-    .delay-2 { transition-delay: 0.25s; }
-    .delay-3 { transition-delay: 0.4s; }
-    .delay-4 { transition-delay: 0.55s; }
-    .delay-5 { transition-delay: 0.7s; }
-
-    .screen {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    /* ============ ПЕРВЫЙ ЭКРАН НА ВСЮ ВЫСОТУ ============ */
-    .screen-first {
-      min-height: 100vh;
-      min-height: 100dvh; 
-      display: flex;
-      flex-direction: column;
-      background-color: #f9f6f0;
-      overflow: hidden;
-    }
-
-    /* ЭКРАН 2: ДАТА (БОРДО) */
-    .screen-second {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: #3a161e;
-      padding: 50px 20px;
-      min-height: auto;
-      margin-top: 0;
-    }
-
-    /* БЛОК 3: ЛОКАЦИЯ (ОЛИВА) */
-    .screen-third {
-      background: #524c36;
-      padding: 50px 28px;
-      justify-content: center;
-      align-items: center;
-      min-height: auto;
-    }
-
-    /* БЛОК 4: ТАЙМИНГ (СВЕТЛЫЙ) */
-    .screen-fourth {
-      background-color: #f9f6f0;
-      padding: 50px 24px 60px;
-      justify-content: center;
-      align-items: center;
-      min-height: auto;
-    }
-
-    /* БЛОК 5: ДРЕСС-КОД (БОРДО) */
-    .screen-fifth {
-      background: #3a161e;
-      padding: 50px 28px 35px;
-      justify-content: center;
-      align-items: center;
-      min-height: auto;
-    }
-
-    /* БЛОК 6: ПОЖЕЛАНИЯ (СВЕТЛЫЙ) */
-    .screen-sixth {
-      background-color: #f9f6f0;
-      padding: 50px 28px 60px 28px;
-      justify-content: center;
-      align-items: center;
-      min-height: auto;
-    }
-
-    /* БЛОК 7: АНКЕТА (ОЛИВА) */
-    .screen-final {
-      background: #524c36;
-      padding: 50px 28px 60px 28px;
-      justify-content: center;
-      align-items: center;
-      min-height: auto;
-    }
-
-    /* ============ ПЕРВЫЙ ЭКРАН (КОНТЕНТ) ============ */
-    .first-content {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      width: 100%;
-      padding: 60px 24px 20px;
-      text-align: center;
-    }
-
-    .title-block { 
-      text-align: center; 
-      width: 100%; 
-      margin-bottom: 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .sub-title {
-      display: block;
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1.3rem, 5vw, 2rem);
-      color: #3a161e;
-      letter-spacing: 2px;
-      margin-bottom: -4px;
-      line-height: 1.1;
-    }
-
-    .primary-title {
-      display: block;
-      font-family: "Caveat", "Comic Sans MS", cursive;
-      font-weight: 400;
-      font-size: clamp(3.8rem, 14vw, 6.5rem);
-      color: #3a161e;
-      line-height: 0.9;
-      letter-spacing: 1px;
-      text-shadow: 1.5px 1.5px 0px rgba(58, 22, 30, 0.15);
-      transform: rotate(-0.5deg);
-      margin-top: -5px;
-      word-break: break-word;
-    }
-
-    /* Имена пары */
-    .couple-names {
-      font-family: "Marck Script", cursive;
-      font-size: clamp(2.2rem, 7.5vw, 3.4rem);
-      color: #3a161e;
-      margin: 24px 0 12px;
-      line-height: 1.2;
-      font-weight: 400;
-      text-shadow: 0.5px 0.5px 0px rgba(58, 22, 30, 0.1);
-      white-space: nowrap;
-    }
-
-    .dialog-area {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    .dialog-container {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 24px;
-      flex-wrap: wrap;
-      padding: 0 4px;
-    }
-
-    /* Увеличен размер реплик */
-    .dialog-text {
-      font-family: "Marck Script", "Brush Script MT", cursive;
-      font-weight: 400;
-      font-style: italic;
-      font-size: clamp(1.3rem, 4.6vw, 1.9rem);
-      color: #3a161e;
-      line-height: 1.4;
-      letter-spacing: 0.3px;
-    }
-
-    .dialog-left { text-align: left; flex: 1.2; min-width: 100px; }
-    .dialog-right { text-align: right; flex: 0.9; min-width: 60px; }
-
-    .hero-image-section {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      min-height: 0;
-      padding: 12px 12px 0;
-      width: 100%;
-    }
-
-    .full-width-heart {
-      width: 100%;
-      max-width: 480px;
-      height: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .kids-image {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: bottom;
-      filter: drop-shadow(0 4px 10px rgba(58, 22, 30, 0.08));
-      display: block;
-      transform: translateY(3px);
-      transition: all .4s ease;
-    }
-    .kids-image:hover { transform: translateY(0); }
-
-    /* ПОЛОСКА "ВЫ ПРИГЛАШЕНЫ" (ОЛИВА) */
-    .kids-marquee {
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
-      overflow: hidden;
-      background: #524c36; 
-      padding: 10px 0;
-      margin-top: auto;
-      flex-shrink: 0;
-      position: relative;
-      opacity: 1 !important;
-      transform: none !important;
-    }
-
-    .kids-marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 60s linear infinite;
-      padding: 0;
-      margin: 0;
-      will-change: transform;
-    }
-
-    .kids-marquee-track span {
-      color: #f9f6f0;
-      font-family: "Marck Script", cursive;
-      font-size: clamp(0.9rem, 2.8vw, 1.2rem);
-      padding: 0 40px 0 0;
-      white-space: nowrap;
-      text-transform: uppercase;
-      display: inline-block;
-      letter-spacing: 2px;
-    }
-
-    @keyframes marqueeScroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    /* ============ ВТОРОЙ ЭКРАН (ДАТА) ============ */
-    .invitation-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      width: 100%;
-      max-width: 520px;
-      margin: 0 auto 20px;
-    }
-
-    .invitation-greeting {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1.4rem, 5vw, 2rem);
-      color: #f9f6f0; 
-      text-align: center;
-      line-height: 1.9;
-      width: 100%;
-      letter-spacing: 1px;
-      padding: 0 8px;
-    }
-    .invitation-greeting p { margin-bottom: 4px; }
-
-    .big-date {
-      font-family: "Caveat", "Comic Sans MS", cursive;
-      font-weight: 400;
-      font-size: clamp(3.5rem, 13vw, 5.5rem);
-      color: #f9f6f0; 
-      text-align: center;
-      letter-spacing: 4px;
-      line-height: 1.1;
-      text-shadow: 1.5px 1.5px 0px rgba(249, 246, 240, 0.15);
-      transform: rotate(-0.3deg);
-      margin: 0;
-      word-break: break-word;
-    }
-
-    .calendar-image-wrapper {
-      width: 100%;
-      padding: 0;
-      max-width: 500px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .calendar-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    /* ============ ТАЙМЕР ОБРАТНОГО ОТСЧЁТА ============ */
-    .countdown-wrapper {
-      width: 100%;
-      max-width: 460px;
-      margin: 30px auto 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .countdown-divider {
-      width: 50px;
-      height: 1px;
-      background: rgba(249, 246, 240, 0.45);
-      margin-bottom: 2px;
-    }
-
-    .countdown-title {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1.1rem, 4vw, 1.5rem);
-      color: #f9f6f0;
-      text-align: center;
-      letter-spacing: 1px;
-      opacity: 0.92;
-    }
-
-    .countdown {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      gap: clamp(6px, 2vw, 18px);
-      width: 100%;
-    }
-
-    .countdown-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      flex: 1 1 0;
-      min-width: 0;
-    }
-
-    .countdown-number {
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-size: clamp(1.7rem, 6.5vw, 2.6rem);
-      color: #f9f6f0;
-      line-height: 1;
-      letter-spacing: 1px;
-      text-shadow: 0 2px 10px rgba(249, 246, 240, 0.15);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .countdown-label {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(0.75rem, 2.6vw, 0.95rem);
-      color: rgba(249, 246, 240, 0.8);
-      letter-spacing: 0.5px;
-      text-transform: lowercase;
-      text-align: center;
-    }
-
-    /* ============ ТРЕТИЙ ЭКРАН (ЛОКАЦИЯ) ============ */
-    .location-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-    }
-
-    .location-label {
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-style: italic;
-      font-size: clamp(1.8rem, 6vw, 2.2rem);
-      color: #f9f6f0;
-      text-align: center;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    .location-name {
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-style: italic;
-      font-size: clamp(2rem, 7.5vw, 2.8rem);
-      color: #f9f6f0;
-      text-align: center;
-      letter-spacing: 1px;
-      line-height: 1.2;
-      text-shadow: 0 2px 5px rgba(0,0,0,0.25);
-    }
-
-    .location-address {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1.2rem, 4.3vw, 1.6rem);
-      color: #f9f6f0;
-      text-align: center;
-      letter-spacing: 0.5px;
-      line-height: 1.5;
-      padding: 0 8px;
-    }
-
-    .location-btn {
-      display: inline-block;
-      background: #f9f6f0;
-      border: none;
-      padding: 16px 40px;
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-style: italic;
-      font-size: 1.15rem;
-      letter-spacing: 2px;
-      color: #3a161e;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      border-radius: 40px;
-      text-decoration: none;
-      margin-top: 4px;
-    }
-    .location-btn:hover { background: #ffffff; transform: scale(1.03); }
-
-    .location-photo-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      margin: 4px auto 0;
-      box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.4);
-      background: transparent;
-      padding: 0 8px;
-      transition: transform 0.3s ease;
-    }
-    .location-photo-wrapper:hover { transform: translateY(-4px); }
-
-    .location-img-container {
-      width: 100%;
-      overflow: hidden;
-      background: #f9f6f0;
-      border: 3px solid rgba(249, 246, 240, 0.95);
-      box-sizing: border-box;
-    }
-
-    .location-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: contain;
-      transition: transform 0.5s ease;
-      background: #f9f6f0;
-    }
-    .location-img-container:hover .location-img { transform: scale(1.02); }
-
-    .paper-clip {
-      position: absolute;
-      top: -12px;
-      left: 16px;
-      width: 28px;
-      height: auto;
-      z-index: 12;
-      transform: rotate(-15deg);
-      filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.25));
-      pointer-events: none;
-    }
-
-    /* ============ ЧЕТВЁРТЫЙ ЭКРАН (ТАЙМИНГ) ============ */
-    .timing-section-title { text-align: center; margin-bottom: 20px; }
-
-    .timing-main-title {
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-style: italic;
-      font-size: clamp(2rem, 6.5vw, 2.6rem);
-      color: #3a161e;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-    }
-
-    .timing-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-    }
-
-    .timing-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 16px 20px;
-      background: rgba(82, 76, 54, 0.08);
-      border-left: 4px solid #524c36;
-      border-radius: 0 8px 8px 0;
-      opacity: 0;
-      transform: translateX(-20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .timing-item.revealed { opacity: 1; transform: translateX(0); }
-    .timing-item:nth-child(1) { transition-delay: 0.1s; }
-    .timing-item:nth-child(2) { transition-delay: 0.2s; }
-    .timing-item:nth-child(3) { transition-delay: 0.3s; }
-    .timing-item:nth-child(4) { transition-delay: 0.4s; }
-
-    .timing-time {
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-size: clamp(1.3rem, 4vw, 1.7rem);
-      color: #524c36;
-      white-space: nowrap;
-      min-width: 70px;
-    }
-
-    .timing-desc {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1.05rem, 3.5vw, 1.3rem);
-      color: #3a161e;
-      line-height: 1.3;
-    }
-    .timing-desc span {
-      display: block;
-      font-size: clamp(0.8rem, 2.2vw, 0.95rem);
-      color: #7a7a7a;
-      font-style: italic;
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 400;
-    }
-
-    /* ============ ПЯТЫЙ ЭКРАН (ДРЕСС-КОД) ============ */
-    .dresscode-container {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-      max-width: 500px;
-      margin: 0 auto;
-      padding: 0;
-    }
-
-    .dresscode-title {
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-style: italic;
-      font-size: clamp(2rem, 6.5vw, 2.6rem);
-      color: #f9f6f0;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      text-align: center;
-      width: 100%;
-    }
-
-    .white-rectangle {
-      position: relative;
-      background-color: #f9f6f0;
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 32px 20px 0;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
-      overflow: hidden;
-      border: 1px solid #d4c3a3;
-    }
-
-    .tape-sticker {
-      position: absolute;
-      top: -35px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 75px;
-      height: auto;
-      z-index: 10;
-      pointer-events: none;
-      opacity: 0.92;
-    }
-
-    .dresscode-text {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1.15rem, 4.5vw, 1.5rem);
-      color: #3a161e;
-      line-height: 1.9;
-      text-align: center;
-      letter-spacing: 0.3px;
-      margin-bottom: 24px;
-    }
-
-    /* ====== ПАЛИТРА (10 ФОТО-КРУЖОЧКОВ) ====== */
-    .color-photos-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 30px;
-      padding: 0 4px;
-    }
-
-    .color-photo {
-      width: 64px;
-      height: 64px;
-      object-fit: cover;
-      display: block;
-      border-radius: 50%;
-      background: rgba(58, 22, 30, 0.1);
-      border: 2px solid #e2dcd0;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .color-photo:hover {
-      transform: scale(1.1);
-      box-shadow: 0 4px 10px rgba(58, 22, 30, 0.2);
-    }
-
-    /* ====== ПРИМЕРЫ НАРЯДОВ (БЕЗ ОТСТУПОВ) ====== */
-    .references-wrapper {
-      width: calc(100% + 40px);
-      margin-left: -20px;
-      margin-right: -20px;
-      margin-bottom: 0;
-      background: transparent;
-      padding: 0;
-      margin-top: 0;
-    }
-
-    .ref-subtitle {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1.05rem, 4vw, 1.4rem);
-      color: #3a161e;
-      text-align: center;
-      letter-spacing: 1px;
-      margin-bottom: 14px;
-      padding: 0 16px;
-    }
-
-    .images-row {
-      display: flex;
-      gap: 0;
-      width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none; 
-      -ms-overflow-style: none; 
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      padding: 0;
-      margin: 0;
-    }
-
-    .images-row::-webkit-scrollbar {
-      display: none; 
-    }
-
-    .ref-image {
-      width: 180px;
-      height: 280px;
-      flex-shrink: 0;
-      object-fit: cover;
-      border-radius: 0;
-      scroll-snap-align: start;
-      display: block;
-    }
-    .ref-image:hover {
-      opacity: 0.9;
-    }
-
-    .ref-footer-text {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1rem, 3.5vw, 1.25rem);
-      color: #3a161e;
-      text-align: center;
-      line-height: 1.6;
-      padding: 20px 24px 24px;
-      letter-spacing: 0.3px;
-    }
-
-    /* ============ ШЕСТОЙ ЭКРАН (ПОЖЕЛАНИЯ) ============ */
-    .wishes-container {
-      width: 100%;
-      max-width: 500px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .wishes-title {
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-style: italic;
-      font-size: clamp(2rem, 6.5vw, 2.6rem);
-      color: #3a161e;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .wishes-text {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1.05rem, 4vw, 1.4rem);
-      color: #3a161e;
-      line-height: 1.9;
-      text-align: justify;
-      letter-spacing: 0.3px;
-      padding: 0 4px;
-    }
-
-    .gift-image {
-      width: min(90%, 420px);
-      height: auto;
-      display: block;
-      margin: 4px auto 0;
-      opacity: 0.95;
-    }
-
-    /* ============ ФИНАЛЬНЫЙ БЛОК (АНКЕТА) ============ */
-    .final-container {
-      width: 100%;
-      max-width: 500px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .final-title {
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-style: italic;
-      font-size: clamp(2rem, 6.5vw, 2.6rem);
-      color: #f9f6f0;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .final-subtitle {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1.05rem, 4vw, 1.4rem);
-      color: #f9f6f0;
-      text-align: center;
-      line-height: 1.7;
-      letter-spacing: 0.4px;
-      padding: 0 8px;
-    }
-
-    .final-form {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      padding: 0 4px;
-    }
-
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-
-    .form-label {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: 1.1rem;
-      color: #f9f6f0;
-      letter-spacing: 0.5px;
-    }
-
-    .form-input, .form-select, .form-textarea {
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid rgba(249, 246, 240, 0.5);
-      padding: 10px 4px;
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: 1.1rem;
-      color: #f9f6f0;
-      outline: none;
-      transition: border-color 0.2s ease;
-      width: 100%;
-    }
-    .form-input:focus, .form-select:focus, .form-textarea:focus {
-      border-bottom-color: #f9f6f0;
-    }
-    .form-input::placeholder, .form-textarea::placeholder {
-      color: rgba(249, 246, 240, 0.5);
-    }
-    .form-select option {
-      background: #524c36;
-      color: #f9f6f0;
-    }
-
-    .form-textarea { resize: vertical; min-height: 70px; }
-
-    .radio-group { display: flex; flex-direction: column; gap: 12px; }
-
-    .radio-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: 1.1rem;
-      color: #f9f6f0;
-      cursor: pointer;
-    }
-
-    .radio-label input[type="radio"],
-    .drink-check input[type="checkbox"] {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 22px;
-      height: 22px;
-      border: 1.5px solid #f9f6f0;
-      border-radius: 50%;
-      background: transparent;
-      cursor: pointer;
-      position: relative;
-      transition: all 0.2s ease;
-      flex-shrink: 0;
-    }
-    .radio-label input[type="radio"]:checked { border-color: #f9f6f0; background: transparent; }
-    .radio-label input[type="radio"]:checked::after {
-      content: '';
-      position: absolute;
-      top: 4px; left: 4px;
-      width: 12px; height: 12px;
-      background-color: #f9f6f0;
-      border-radius: 50%;
-    }
-
-    .drink-check input[type="checkbox"] { border-radius: 3px; }
-    .drink-check input[type="checkbox"]:checked { background: transparent; border-color: #f9f6f0; }
-    .drink-check input[type="checkbox"]:checked::after {
-      content: '✓';
-      position: absolute;
-      top: 0px; left: 4px;
-      font-size: 15px;
-      color: #f9f6f0;
-    }
-
-    /* Напитки в один столбик */
-    .drinks-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .drink-check {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: 1.05rem;
-      color: #f9f6f0;
-      cursor: pointer;
-    }
-
-    .submit-btn {
-      background: #f9f6f0;
-      border: none;
-      padding: 16px 48px;
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-style: italic;
-      font-size: 1.1rem;
-      letter-spacing: 3px;
-      color: #3a161e;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      min-width: 220px;
-      max-width: 300px;
-      margin: 10px auto 0;
-      border-radius: 40px;
-      display: block;
-    }
-    .submit-btn:hover:not(:disabled) { background: #ffffff; transform: scale(1.02); }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    /* ============ КОНТАКТЫ ============ */
-    .final-contacts {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(249, 246, 240, 0.2);
-    }
-
-    .final-contacts-title {
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-style: italic;
-      font-size: clamp(1.8rem, 5.5vw, 2.2rem);
-      color: #f9f6f0;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    .final-contacts-text {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1rem, 3.8vw, 1.3rem);
-      color: #f9f6f0;
-      text-align: center;
-      line-height: 1.6;
-      letter-spacing: 0.3px;
-      padding: 0 8px;
-    }
-
-    .contacts-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      padding: 6px 16px;
-      width: 100%;
-      max-width: 320px;
-      text-align: center;
-    }
-
-    .contacts-label {
-      font-size: clamp(0.85rem, 3vw, 1rem);
-      color: #f9f6f0;
-      opacity: 0.85;
-      letter-spacing: 1px;
-    }
-
-    .contacts-number {
-      font-size: clamp(1.1rem, 4vw, 1.4rem);
-      color: #f9f6f0;
-    }
-    .contacts-number a { color: #f9f6f0; text-decoration: none; transition: opacity 0.3s ease; }
-    .contacts-number a:hover { opacity: 0.8; text-decoration: underline; }
-
-    /* ============ ЛЕНТА С ДАТОЙ ============ */
-    .date-marquee-wrapper {
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
-      position: relative;
-      margin-top: 10px;
-      margin-bottom: 4px;
-      overflow: hidden;
-    }
-
-    .date-marquee {
-      width: 100%;
-      background-color: #f9f6f0;
-      overflow: hidden;
-      padding: 10px 0;
-    }
-
-    .date-marquee-track {
-      display: flex;
-      white-space: nowrap;
-      will-change: transform;
-      animation: marqueeScroll 50s linear infinite;
-      width: max-content;
-    }
-
-    .date-marquee-track span {
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 500;
-      color: #3a161e;
-      font-size: clamp(1rem, 3.2vw, 1.2rem);
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      padding-right: 50px;
-      display: inline-block;
-    }
-
-    .final-wishes { text-align: center; margin-top: 10px; width: 100%; }
-
-    .final-big {
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-style: italic;
-      font-size: clamp(1.6rem, 5.5vw, 2.2rem);
-      color: #f9f6f0;
-      letter-spacing: 2px;
-      line-height: 1.3;
-    }
-
-    .final-small {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1.1rem, 4.2vw, 1.5rem);
-      color: #f9f6f0;
-      letter-spacing: 1px;
-      margin-top: 6px;
-    }
-
-    /* ============ КАСТОМНОЕ СООБЩЕНИЕ ОБ УСПЕХЕ ============ */
-    #formSuccess {
-      display: none;
-      text-align: center;
-      padding: 40px 10px;
-      width: 100%;
-    }
-    #formSuccess.is-visible { display: block; }
-    #formSuccess h3 {
-      font-family: "Playfair Display", serif;
-      font-weight: 600;
-      font-style: italic;
-      font-size: clamp(1.8rem, 5.5vw, 2.4rem);
-      color: #f9f6f0;
-      letter-spacing: 2px;
-      margin-bottom: 14px;
-      line-height: 1.3;
-    }
-    #formSuccess p {
-      font-family: "Bad Script", cursive;
-      font-weight: 400;
-      font-size: clamp(1.05rem, 4vw, 1.4rem);
-      color: rgba(249, 246, 240, 0.92);
-      line-height: 1.7;
-      letter-spacing: 0.4px;
-    }
-
-    /* ============ СКРЫТИЕ АРТЕФАКТОВ PAGECLIP ============ */
-    .pageclip-overlay,
-    .pageclip-thankyou,
-    .pageclip-form--success,
-    .pageclip-form__success,
-    div[data-pageclip-target="thankyou"],
-    div[data-pageclip-target="overlay"] {
-        display: none !important;
-        visibility: hidden !important;
-        opacity: 0 !important;
-        pointer-events: none !important;
-        background: transparent !important;
-        background-color: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        border-radius: 0 !important;
-        position: static !important;
-    }
-
-    /* ============ АДАПТИВ ============ */
-    @media (max-width: 480px) {
-      .first-content { padding: 50px 14px 16px; }
-      .title-block { margin-bottom: 20px; }
-      .dialog-container { gap: 16px; }
-      .dialog-area { margin-bottom: 10px; }
-      .calendar-image-wrapper { max-width: 100%; }
-      .location-photo-wrapper { max-width: 300px; }
-      .screen-second { padding: 30px 14px; }
-      .screen-third { padding: 40px 16px; }
-      .screen-fourth { padding: 35px 16px 45px; }
-      .screen-fifth { padding: 40px 16px 30px; }
-      .screen-sixth { padding: 40px 16px 50px 16px; }
-      .screen-final { padding: 40px 16px 50px 16px; }
-      .timing-section-title { margin-bottom: 14px; }
-      .timing-item { padding: 12px 14px; gap: 10px; }
-      .white-rectangle { padding: 22px 14px 0; }
-      .tape-sticker { width: 55px; top: -28px; }
-      .dresscode-container { gap: 18px; }
-      .gift-image { width: min(90%, 280px); }
-      .submit-btn { min-width: 180px; padding: 14px 30px; font-size: 1rem; margin-bottom: 10px; }
-      .final-container { gap: 22px; }
-      .big-date { font-size: clamp(2.8rem, 11vw, 3.8rem); }
-      .location-content { gap: 16px; }
-      .invitation-greeting { font-size: clamp(1.2rem, 4.5vw, 1.6rem); }
-      .dresscode-text { font-size: clamp(1rem, 4vw, 1.25rem); }
-      .wishes-text { font-size: clamp(0.95rem, 3.8vw, 1.15rem); }
-      .kids-marquee { padding: 6px 0; }
-      .kids-marquee-track span { font-size: clamp(0.7rem, 2vw, 0.85rem); padding: 0 25px 0 0; }
-      .full-width-heart { padding: 0 8px; }
-      .location-btn { padding: 12px 26px; font-size: 1rem; }
-      .final-form { gap: 16px; }
-      .hero-image-section { padding: 8px 12px 0; }
-      .final-subtitle { font-size: clamp(0.95rem, 3.8vw, 1.15rem); }
-      .contacts-item { padding: 6px 12px; }
-      .contacts-number { font-size: clamp(1rem, 3.8vw, 1.2rem); }
-      .contacts-label { font-size: clamp(0.75rem, 2.8vw, 0.9rem); }
-      .final-contacts { gap: 6px; padding-top: 6px; }
-      .final-contacts-title { font-size: clamp(1.5rem, 4.5vw, 1.8rem); }
-      .location-img-container { border-width: 2px; }
-      
-      .color-photos-grid { gap: 8px; margin-bottom: 24px; }
-      .color-photo { width: 48px; height: 48px; }
-      
-      .references-wrapper { margin-left: -14px; margin-right: -14px; width: calc(100% + 28px); }
-      .ref-image { width: 140px; height: 220px; } 
-      .ref-footer-text { padding: 16px 16px 20px; }
-
-      .countdown-wrapper { margin-top: 22px; gap: 12px; }
-      .countdown { gap: 4px; }
-      .countdown-number { font-size: clamp(1.4rem, 5.8vw, 1.9rem); }
-      .countdown-label { font-size: clamp(0.65rem, 2.2vw, 0.8rem); }
-    }
-
-    @media (min-width: 481px) and (max-width: 767px) {
-      .first-content { padding: 60px 22px 18px; }
-      .screen-second { padding: 40px 22px; }
-      .screen-third { padding: 45px 22px; }
-      .screen-fourth { padding: 40px 22px 50px; }
-      .screen-fifth { padding: 45px 22px 30px; }
-      .screen-sixth { padding: 45px 22px 55px 22px; }
-      .screen-final { padding: 45px 22px 55px 22px; }
-      .location-photo-wrapper { max-width: 360px; }
-      .calendar-image-wrapper { max-width: 450px; }
-      .gift-image { width: min(90%, 340px); }
-      .submit-btn { margin-bottom: 12px; }
-      .final-container { gap: 26px; }
-      .full-width-heart { max-width: 400px; }
-      
-      .color-photo { width: 56px; height: 56px; }
-      .references-wrapper { margin-left: -22px; margin-right: -22px; width: calc(100% + 44px); }
-      .ref-image { width: 160px; height: 240px; }
-    }
-
-    @media (min-width: 768px) {
-      .invitation-card { max-width: 620px; box-shadow: 0 0 50px rgba(58, 22, 30, 0.08); border-radius: 32px; min-height: 95vh; }
-      body { padding: 20px 0; }
-      .gift-image { width: min(90%, 420px); }
-      .screen-second { padding: 50px 32px; }
-      .screen-third { padding: 55px 32px; }
-      .screen-fourth { padding: 50px 32px 60px; }
-      .screen-fifth { padding: 55px 32px 40px; }
-      .screen-sixth { padding: 55px 32px 65px 32px; }
-      .screen-final { padding: 50px 32px 60px 32px; }
-      .location-content { gap: 22px; }
-      .dresscode-container { gap: 24px; }
-      .calendar-image-wrapper { max-width: 500px; }
-      .submit-btn { min-width: 240px; padding: 18px 54px; margin-bottom: 15px; }
-      .full-width-heart { max-width: 520px; }
-      .final-container { gap: 30px; }
-      .final-contacts { padding-top: 20px; }
-      
-      .references-wrapper { margin-left: -32px; margin-right: -32px; width: calc(100% + 64px); }
-      .ref-image { width: 190px; height: 280px; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Приглашение на свадьбу | Анна & Дмитрий</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@100;200;300;400;500;700;800&family=Bodoni+Moda:wght@400;500&family=Parisienne&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://s.pageclip.co/v1/pageclip.css" media="screen">
+
+    <style>
+        @font-face {
+            font-family: 'Lighthaus';
+            src: url('Lighthaus.otf') format('opentype');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Lighthaus';
+            src: url('Lighthaus.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Lighthaus';
+            src: url('Lighthaus.otf') format('opentype');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* ============ АНИМАЦИИ ============ */
+        .anim-fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .anim-fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        .anim-fade-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .anim-fade-left.visible { opacity: 1; transform: translateX(0); }
+
+        .anim-fade-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .anim-fade-right.visible { opacity: 1; transform: translateX(0); }
+
+        .anim-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .anim-scale.visible { opacity: 1; transform: scale(1); }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+        .color-circle.reveal {
+            opacity: 0;
+            transform: translateY(22px) scale(0.85);
+            transition: opacity 1.5s cubic-bezier(0.22, 0.61, 0.36, 1), transform 1.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        .color-circle.reveal.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* ============ ПЕРВЫЙ ЭКРАН ============ */
+        .first-screen {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .photo-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url('2026-11-27 11.05.55.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            opacity: 0;
+            filter: brightness(0.85) contrast(1.02);
+            transition: opacity 3.5s ease-out;
+            z-index: 1;
+        }
+        .photo-bg.visible { opacity: 1; }
+
+        .soft-veil {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.3) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .content-first {
+            position: relative;
+            z-index: 3;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .names-block-first {
+            position: absolute;
+            bottom: 115px;
+            left: 8%;
+            z-index: 10;
+        }
+        .names-lines { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+        .name-line {
+            font-family: 'Lighthaus', 'Quicksand', sans-serif;
+            font-weight: 300;
+            font-size: 4.2rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+            opacity: 0;
+            line-height: 1.2;
+        }
+        .anna-name { transform: translateX(-35px); transition: opacity 2s cubic-bezier(0.2,0.9,0.3,1.1), transform 2s cubic-bezier(0.2,0.9,0.3,1.1); }
+        .dmitry-name { margin-left: 128px; transform: translateX(35px); transition: opacity 2s cubic-bezier(0.2,0.9,0.3,1.1), transform 2s cubic-bezier(0.2,0.9,0.3,1.1); }
+        .anna-name.visible, .dmitry-name.visible { opacity: 1; transform: translateX(0); }
+
+        .delicate-ampersand {
+            position: absolute;
+            left: -5px;
+            top: 52%;
+            transform: translateY(-50%) scale(0.9);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 9.5rem;
+            font-style: italic;
+            color: rgba(255,255,255,0.12);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 3s ease, transform 3s ease;
+        }
+        .delicate-ampersand.visible { opacity: 0.25; transform: translateY(-50%) scale(1); }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.96);
+            color: #1a1a1a;
+            padding: 8px 22px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+            z-index: 20;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            letter-spacing: 1.2px;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: background 0.2s ease, transform 0.2s ease;
+            border: none;
+        }
+        .scroll-down:hover { background: white; transform: translateX(-50%) scale(1.02); box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+        .arrow-icon-svg { margin-left: 8px; width: 11px; height: 11px; stroke: #1a1a1a; }
+
+        /* ============ ОБЩИЕ ЭКРАНЫ ============ */
+        section {
+            width: 100%;
+            background: #ffffff;
+            padding: 60px 20px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .invitation-container { text-align: center; max-width: 400px; margin: 0 auto; }
+
+        .line { width: 1px; background: #1a1a1a; height: 60px; margin: 0 auto; opacity: 0; transform: scaleY(0); transition: opacity 2.5s cubic-bezier(0.2,0.9,0.3,1.1), transform 2.5s cubic-bezier(0.2,0.9,0.3,1.1); }
+        .line-top { margin-bottom: 30px; transform-origin: top; }
+        .line-bottom { margin-top: 30px; margin-bottom: 50px; transform-origin: bottom; }
+        .line.visible { opacity: 0.6; transform: scaleY(1); }
+
+        .h-title {
+            font-family: 'Lighthaus', 'Quicksand', sans-serif;
+            font-weight: 400;
+            font-size: clamp(26px, 5.5vw, 36px);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            line-height: 1.2;
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .b-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.7;
+            letter-spacing: 0.3px;
+            color: #555;
+            text-align: center;
+            max-width: 340px;
+            margin: 0 auto 35px;
+        }
+
+        .dates-row { display: flex; flex-direction: column; gap: 22px; align-items: center; margin: 5px 0 10px; }
+        .date-item { display: flex; flex-direction: column; align-items: center; }
+        .date-block { display: flex; flex-direction: row; justify-content: center; align-items: baseline; gap: 5px; }
+        .date-number {
+            font-family: 'Bodoni Moda', 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5.5vw, 3rem);
+            font-weight: 400;
+            color: #1a1a1a;
+            line-height: 0.9;
+            opacity: 0;
+        }
+        .from-left-1, .from-left-2 { transform: translateX(-100px); transition: opacity 2.5s cubic-bezier(0.2,0.9,0.3,1.1), transform 2.5s cubic-bezier(0.2,0.9,0.3,1.1); }
+        .from-right { transform: translateX(100px); transition: opacity 2.5s cubic-bezier(0.2,0.9,0.3,1.1), transform 2.5s cubic-bezier(0.2,0.9,0.3,1.1); }
+        .dot { font-size: 1.3rem; color: #1a1a1a; margin: 0 3px; opacity: 0; transition: opacity 2s ease; }
+        .date-number.visible { opacity: 1; transform: translateX(0); }
+        .dot.visible { opacity: 1; }
+        .date-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999;
+            margin-top: 8px;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+        .date-label.visible { opacity: 1; }
+
+        .calendar-pair {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+        .calendar-section {
+            max-width: 320px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 3.5s cubic-bezier(0.16,1,0.3,1.1), transform 3.5s cubic-bezier(0.16,1,0.3,1.1);
+        }
+        .calendar-section.visible { opacity: 1; transform: translateY(0); }
+        .calendar-label { font-family: 'Pinyon Script', cursive; font-size: 1.4rem; color: #555; margin-bottom: 8px; }
+        .calendar-month { font-family: 'Bodoni Moda', 'Playfair Display', serif; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 18px; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 12px 6px; }
+        .weekday { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 400; color: #999; text-transform: lowercase; }
+        .day {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #1a1a1a;
+            position: relative;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .empty-day { visibility: hidden; }
+        .day-number { position: relative; z-index: 1; color: inherit; }
+        .heart-svg { position: absolute; width: 48px; height: 48px; top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; z-index: 0; }
+        .heart-path { stroke: #1a1a1a; stroke-width: 1; fill: none; }
+        .special-day { font-weight: 400; color: #1a1a1a; }
+
+        /* МУЗЫКАЛЬНЫЙ ПЛЕЕР */
+        .music-player {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            padding: 10px 24px;
+            border-radius: 40px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+            margin: 0 auto 40px;
+            max-width: 100%;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 2s cubic-bezier(0.2,0.9,0.3,1.1), transform 2s cubic-bezier(0.2,0.9,0.3,1.1), box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+        .music-player.visible { opacity: 1; transform: translateY(0); }
+        .music-toggle {
+            background: transparent;
+            border: none;
+            color: #1a1a1a;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 0;
+        }
+        .music-toggle svg { width: 14px; height: 14px; fill: #1a1a1a; flex-shrink: 0; }
+        .music-toggle .icon-pause { display: none; }
+        .music-player.playing .music-toggle .icon-play { display: none; }
+        .music-player.playing .music-toggle .icon-pause { display: block; }
+
+        /* ============ ЛОКАЦИЯ ============ */
+        .location-section {
+            position: relative;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            background: #fff;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            flex-shrink: 0;
+        }
+        .location-section.visible { opacity: 1; }
+        .location-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url('1.jpgыувапуык - Дима Колесов.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2.5s cubic-bezier(0.2,0.9,0.4,1) 0.3s;
+            z-index: 1;
+        }
+        .location-card {
+            position: relative;
+            z-index: 2;
+            background: #fff;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+        .icon-scene { width: 70px; height: 70px; margin: 0 auto 20px; opacity: 0; transform: scale(0.8); transition: opacity 2s cubic-bezier(0.2,0.9,0.3,1.1), transform 2s cubic-bezier(0.2,0.9,0.3,1.1); }
+        .venue-name { opacity: 0; transform: translateY(55px); transition: opacity 2.8s cubic-bezier(0.16,1,0.3,1.1), transform 2.8s cubic-bezier(0.16,1,0.3,1.1); }
+        .btn-maps {
+            display: inline-block;
+            background: #1a1a1a; color: #fff; text-decoration: none;
+            font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 400;
+            letter-spacing: 2px; padding: 12px 30px; text-transform: uppercase;
+            opacity: 0; transform: translateY(55px);
+            transition: opacity 3s cubic-bezier(0.16,1,0.3,1.1), transform 3s cubic-bezier(0.16,1,0.3,1.1);
+        }
+        .btn-maps:hover { background: #333; }
+        .location-section.visible .location-bg { opacity: 1; }
+        .location-section.visible .icon-scene { opacity: 1; transform: scale(1); }
+        .location-section.visible .venue-name { opacity: 1; transform: translateY(0); }
+        .location-section.visible .btn-maps { opacity: 1; transform: translateY(0); }
+
+        /* ============ ТАЙМИНГ ============ */
+        .timeline-container { max-width: 400px; margin: 0 auto; text-align: center; opacity: 0; transform: translateY(30px); transition: opacity 1.8s cubic-bezier(0.2,0.9,0.3,1.1), transform 1.8s cubic-bezier(0.2,0.9,0.3,1.1); }
+        .timeline-container.visible { opacity: 1; transform: translateY(0); }
+        .timeline-middle-line { width: 1px; background: #b5b5b5; margin: 0 auto 20px auto; height: 50px; }
+        .timeline-day-title {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 1.6rem;
+            color: #1a1a1a;
+            margin: 30px 0 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+        .timeline-day-title.visible { opacity: 1; transform: translateY(0); }
+        .timeline-list { margin: 10px 0 20px; }
+        .timeline-item { margin: 22px 0; opacity: 0; transition: opacity 0.8s cubic-bezier(0.2,0.9,0.3,1.1), transform 0.8s cubic-bezier(0.2,0.9,0.3,1.1); }
+        .timeline-item.slide-left { transform: translateX(-40px); }
+        .timeline-item.slide-right { transform: translateX(40px); }
+        .timeline-item.visible { opacity: 1; transform: translateX(0); }
+        .timeline-item .time { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 500; margin-bottom: 4px; }
+        .timeline-item .timeline-desc { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 300; color: #555; line-height: 1.7; max-width: 300px; margin: 0 auto; }
+
+        /* ============ ДРЕСС-КОД ============ */
+        .dresscode-container { width: 100%; max-width: 450px; margin: 0 auto; text-align: center; position: relative; }
+        .color-palette { display: block; margin: 0 auto 10px auto; font-size: 0; }
+        .color-circle { display: inline-block; width: 32px; height: 32px; border-radius: 50%; margin: 0 5px; box-shadow: inset 0 0 1px rgba(0,0,0,0.1); }
+        .color-1 { background-color: #564028; }
+        .color-2 { background-color: #717455; }
+        .color-3 { background-color: #b59984; }
+        .color-4 { background-color: #d6aba2; }
+        .color-5 { background-color: #ffe5e4; }
+
+        /* ============ ФОТОГАЛЕРЕЯ ============ */
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3 / 4;
+            background: #f5f5f5;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.8s cubic-bezier(0.25,0.8,0.4,1), transform 1.8s cubic-bezier(0.25,0.8,0.4,1);
+        }
+        .gallery-item.visible { opacity: 1; transform: translateY(0); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(0.25,0.8,0.4,1); }
+        .gallery-item:hover img { transform: scale(1.06); }
+        .gallery-item::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.15), transparent 50%);
+            pointer-events: none; opacity: 0; transition: opacity .4s ease;
+        }
+        .gallery-item:hover::after { opacity: 1; }
+
+        /* ЛАЙТБОКС */
+        .lightbox {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+            display: none; align-items: center; justify-content: center;
+            z-index: 2000; padding: 20px;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .lightbox-close {
+            position: absolute; top: 20px; right: 28px; color: #fff; font-size: 42px;
+            line-height: 1; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 300;
+            transition: transform .2s ease;
+        }
+        .lightbox-close:hover { transform: scale(1.1); }
+
+        /* ============ ПОЖЕЛАНИЯ ============ */
+        .wishes-names-block { display: flex; flex-direction: column; align-items: center; margin-top: 40px; }
+        .name-item { font-family: 'Lighthaus', 'Quicksand', sans-serif; font-weight: 300; font-size: 46px; text-transform: uppercase; letter-spacing: 5px; line-height: 1.1; color: #121212; }
+        .ampersand-item { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 38px; font-weight: 400; color: #121212; margin: 12px 0; }
+
+        /* ============ ФИНАЛЬНЫЙ БЛОК ============ */
+        .final-block {
+            background: #fff;
+            padding: 60px 20px 80px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.9s cubic-bezier(0.25, 0.8, 0.4, 1), transform 0.9s cubic-bezier(0.25, 0.8, 0.4, 1);
+            flex-shrink: 0;
+        }
+        .final-block.visible { opacity: 1; transform: translateY(0); }
+        .final-names { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; gap: 0; }
+        .final-names .name-item { font-family: 'Lighthaus', 'Quicksand', sans-serif; font-weight: 300; font-size: 46px; text-transform: uppercase; letter-spacing: 5px; line-height: 1.2; color: #121212; opacity: 0; transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.4, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.4, 1); }
+        .final-names .name-left { transform: translateX(-60px); }
+        .final-names .name-right { transform: translateX(60px); }
+        .final-block.visible .name-left { opacity: 1; transform: translateX(0); }
+        .final-block.visible .name-right { opacity: 1; transform: translateX(0); }
+        .final-names .ampersand-item { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 38px; font-weight: 400; color: #121212; opacity: 0; transition: opacity 0.8s ease 0.2s; margin: 8px 0; }
+        .final-block.visible .ampersand-item { opacity: 1; }
+        .pre-closing { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 300; letter-spacing: 1px; color: #777; margin-bottom: 30px; opacity: 0; transform: translateY(30px); transition: opacity 1.2s cubic-bezier(0.25, 0.8, 0.4, 1), transform 1.2s cubic-bezier(0.25, 0.8, 0.4, 1); }
+        .final-block.visible .pre-closing { opacity: 1; transform: translateY(0); }
+
+        /* ============ АНКЕТА ГОСТЯ ============ */
+        .rsvp-container { max-width: 500px; margin: 0 auto; background: #ffffff; padding: 0; }
+        .form-group { margin-bottom: 28px; text-align: left; }
+        .form-group > label {
+            display: block; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 500;
+            letter-spacing: 0.5px; margin-bottom: 12px; color: #1a1a1a; line-height: 1.5;
+        }
+        .form-group input[type="text"] {
+            width: 100%; padding: 12px 0; border: none; border-bottom: 1px solid #ddd;
+            font-family: 'Montserrat', sans-serif; font-size: 16px; background: transparent;
+            transition: border 0.2s ease; outline: none; color: #1a1a1a;
+        }
+        .form-group input[type="text"]:focus { border-bottom-color: #1a1a1a; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+        .radio-group label, .checkbox-group label {
+            display: flex; align-items: center; gap: 10px; font-family: 'Montserrat', sans-serif;
+            font-weight: 300; font-size: 13px; color: #333; margin-bottom: 0; cursor: pointer;
+        }
+        .radio-group input, .checkbox-group input { width: auto; margin: 0; accent-color: #1a1a1a; flex-shrink: 0; }
+        .submit-btn {
+            display: block; width: 100%; background: #1a1a1a; color: white; border: none;
+            padding: 14px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600;
+            letter-spacing: 2px; text-transform: uppercase; cursor: pointer; margin-top: 20px;
+            transition: background 0.2s;
+        }
+        .submit-btn:hover { background: #333; }
+
+        /* Пользовательское сообщение об успехе */
+        #formSuccess {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        #formSuccess.is-visible { display: block; }
+        #formSuccess h3 {
+            font-family: 'Lighthaus', 'Quicksand', sans-serif;
+            font-weight: 400;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+        #formSuccess p {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        /* ============ СКРЫТИЕ АРТЕФАКТОВ PAGECLIP ============ */
+        .pageclip-overlay,
+        .pageclip-thankyou,
+        .pageclip-form--success,
+        .pageclip-form__success,
+        div[data-pageclip-target="thankyou"],
+        div[data-pageclip-target="overlay"] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border-radius: 0 !important;
+            position: static !important;
+        }
+
+        /* ============ КОНТАКТЫ ============ */
+        .contacts-list { display: flex; flex-direction: column; gap: 20px; margin-bottom: 45px; }
+        .contact-row { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+        .contact-role { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #1a1a1a; }
+        .contact-info a { color: #333; text-decoration: none; transition: color 0.2s; }
+        .contact-info a:hover { color: #6B705C; }
+        .contacts-divider { width: 1px; height: 50px; background-color: #d0d0d0; margin: 0 auto 35px; }
+        .contacts-copyright { font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 1.5px; color: #aaa; text-transform: uppercase; }
+
+        .title, .description-text { opacity: 0; transform: translateY(50px); transition: opacity 2.5s cubic-bezier(0.2,0.9,0.3,1.1), transform 2.5s cubic-bezier(0.2,0.9,0.3,1.1); }
+        .title { margin-bottom: 20px; }
+        .title.visible, .description-text.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .name-line { font-size: 3.4rem; }
+            .dmitry-name { margin-left: 104px; }
+        }
+        @media (max-width: 580px) {
+            .name-line { font-size: 2.8rem; }
+            .dmitry-name { margin-left: 86px; }
+        }
+
+        section {
+            padding: 56px 20px;
+        }
+
+        .container,
+        .invitation-container,
+        .dresscode-container,
+        .timeline-container,
+        .rsvp-container {
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .container,
+        .dresscode-container { max-width: 450px; }
+
+        .h-title,
+        .title { margin-bottom: 18px; }
+
+        .b-text {
+            margin: 0 auto 26px;
+            line-height: 1.75;
+        }
+
+        .line-top { margin-bottom: 26px; }
+        .line-bottom { margin-top: 26px; margin-bottom: 38px; }
+
+        .dates-row { gap: 18px; margin: 4px 0 8px; }
+        .calendar-pair { gap: 34px; }
+        .calendar-month { margin-bottom: 14px; }
+        .music-player { margin-bottom: 32px; }
+
+        .location-section { padding: 52px 20px; }
+        .location-card { padding: 34px 24px; }
+        .icon-scene { margin-bottom: 16px; }
+        .location-card .b-text { margin-bottom: 24px; }
+
+        .timeline-middle-line { margin-bottom: 16px; height: 42px; }
+        .timeline-day-title { margin: 24px 0 12px; }
+        .timeline-list { margin: 8px 0 16px; }
+        .timeline-item { margin: 18px 0; }
+
+        .dresscode-screen .b-text { margin-bottom: 22px; }
+        .color-palette { margin-bottom: 10px; }
+
+        .gallery-screen .b-text { margin-bottom: 22px; }
+        .gallery-grid { gap: 12px; }
+
+        .wishes-screen .b-text { margin-bottom: 0; }
+
+        .form-group { margin-bottom: 24px; }
+        .form-group > label { margin-bottom: 10px; }
+        .radio-group, .checkbox-group { gap: 10px; }
+
+        .contacts-list { gap: 18px; margin-bottom: 32px; }
+        .contacts-divider { height: 38px; margin: 0 auto 24px; }
+
+        .final-block { padding: 48px 20px 60px; }
+        .final-names { margin-bottom: 24px; }
+        .pre-closing { margin-bottom: 0; }
+
+        @media (max-width: 768px) {
+            section { padding: 50px 18px; }
+            .location-section { padding: 46px 18px; }
+        }
+
+        @media (max-width: 580px) {
+            section { padding: 44px 16px; }
+            .location-section { padding: 40px 16px; }
+            .location-card { padding: 30px 20px; }
+            .calendar-pair { gap: 30px; }
+        }
+
+        .final-names .name-item {
+            font-family: 'Lighthaus', 'Quicksand', sans-serif;
+            font-weight: 400;
+            font-size: clamp(26px, 5.5vw, 36px);
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+
+        .contacts-divider {
+            height: 30px;
+            margin: 0 auto 10px;
+        }
+        .final-block {
+            padding-top: 18px;
+        }
+        .final-names {
+            margin-bottom: 22px;
+        }
+
+        .title-nowrap { white-space: nowrap; }
+
+        @media (max-width: 768px) {
+            .final-block {
+                padding-top: 16px;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .final-names .name-item {
+                font-size: clamp(26px, 7vw, 32px);
+                letter-spacing: 2.5px;
+            }
+            .contacts-divider {
+                height: 26px;
+                margin-bottom: 8px;
+            }
+            .final-block {
+                padding-top: 14px;
+            }
+            .title-nowrap { font-size: clamp(20px, 5.5vw, 26px); letter-spacing: 2px; }
+        }
+
+    </style>
 </head>
 <body>
 
-<main class="invitation-card">
-  <!-- ЭКРАН 1 -->
-  <section class="screen screen-first">
-    <div class="first-content">
-      <div class="title-block fade-up-item delay-1">
-        <span class="sub-title">наконец-то</span>
-        <span class="primary-title">мы женимся</span>
-      </div>
-      
-      <!-- Диалог -->
-      <div class="dialog-area">
-        <div class="dialog-container fade-up-item delay-2">
-          <div class="dialog-text dialog-left">— интересно, кто будет моим мужем, когда вырасту?</div>
-          <div class="dialog-text dialog-right">— им буду я!</div>
+<!-- ПЕРВЫЙ ЭКРАН -->
+<div class="first-screen" id="firstScreen">
+    <div class="photo-bg" id="photoBg"></div>
+    <div class="soft-veil"></div>
+    <div class="content-first">
+        <div class="names-block-first">
+            <div class="names-lines">
+                <div class="name-line anna-name" id="annaName">Анна</div>
+                <div class="name-line dmitry-name" id="dmitryName">Дмитрий</div>
+            </div>
+            <div class="delicate-ampersand" id="ampersand">&</div>
         </div>
-      </div>
-      
-      <!-- Имена пары (после диалога) -->
-      <div class="couple-names fade-up-item delay-3">Наталья и Анатолий</div>
+        <div class="scroll-down" id="scrollBtn">Листайте вниз<svg class="arrow-icon-svg" viewBox="0 0 10 10"><polyline points="1,3 5,7 9,3" style="fill:none; stroke:black; stroke-width:1.2;"/></svg></div>
     </div>
-    
-    <!-- Блок с фото на весь экран -->
-    <div class="hero-image-section hero-fade delay-4">
-      <div class="full-width-heart">
-        <img src="a_clean_cutout_isolated_png_style_image_with_a_tra.png" alt="Фото пары" class="kids-image" onerror="this.src='https://placehold.co/600x400/f9f6f0/3a161e?text=Фото'; this.onerror=null;">
-      </div>
-    </div>
-    
-    <!-- Бегущая строка -->
-    <div class="kids-marquee fade-up-item delay-5">
-      <div class="kids-marquee-track">
-        <span>ВЫ ПРИГЛАШЕНЫ</span>
-        <span>ВЫ ПРИГЛАШЕНЫ</span>
-        <span>ВЫ ПРИГЛАШЕНЫ</span>
-        <span>ВЫ ПРИГЛАШЕНЫ</span>
-        <span>ВЫ ПРИГЛАШЕНЫ</span>
-        <span>ВЫ ПРИГЛАШЕНЫ</span>
-        <span>ВЫ ПРИГЛАШЕНЫ</span>
-        <span>ВЫ ПРИГЛАШЕНЫ</span>
-        <span>ВЫ ПРИГЛАШЕНЫ</span>
-        <span>ВЫ ПРИГЛАШЕНЫ</span>
-      </div>
-    </div>
-  </section>
+</div>
 
-  <!-- ЭКРАН 2: Приглашение и Дата (БОРДО) -->
-  <section class="screen screen-second">
-    <div class="invitation-content fade-up-item delay-1">
-      <div class="invitation-greeting">
-        <p>Дорогие друзья и близкие,</p>
-        <p>мы приглашаем вас разделить</p>
-        <p>с нами наше свадебное торжество,</p>
-        <p>которое состоится</p>
-      </div>
-      <div class="big-date fade-up-item delay-2">28.05.2027</div>
-    </div>
-    <div class="calendar-image-wrapper fade-up-item delay-3">
-      <img src="Изображение 4-Photoroom.png" alt="Приглашение и дата" class="calendar-img" onerror="this.src='https://placehold.co/600x800/3a161e/f9f6f0?text=Приглашение'; this.onerror=null;">
-    </div>
+<!-- ПРИГЛАШЕНИЕ -->
+<section class="second-screen" id="secondScreen">
+    <div class="invitation-container">
+        <h1 class="title h-title anim-fade-up title-nowrap">ДОРОГИЕ ДРУЗЬЯ!</h1>
+        <p class="description-text b-text anim-fade-up">Это официальное приглашение на нашу свадьбу! А получили вы его потому, что мы очень хотим видеть вас в этот день рядом с нами!</p>
 
-    <!-- ТАЙМЕР ОБРАТНОГО ОТСЧЁТА -->
-    <div class="countdown-wrapper fade-up-item delay-4">
-      <div class="countdown-divider"></div>
-      <div class="countdown-title">До нашей свадьбы осталось</div>
-      <div class="countdown">
-        <div class="countdown-item">
-          <span class="countdown-number" id="cd-days">00</span>
-          <span class="countdown-label" id="cd-days-label">дней</span>
+        <div class="music-player" id="musicPlayer">
+            <button class="music-toggle" id="musicToggle">
+                <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+                <span id="musicText">Включить музыку</span>
+            </button>
         </div>
-        <div class="countdown-item">
-          <span class="countdown-number" id="cd-hours">00</span>
-          <span class="countdown-label" id="cd-hours-label">часов</span>
-        </div>
-        <div class="countdown-item">
-          <span class="countdown-number" id="cd-minutes">00</span>
-          <span class="countdown-label" id="cd-minutes-label">минут</span>
-        </div>
-        <div class="countdown-item">
-          <span class="countdown-number" id="cd-seconds">00</span>
-          <span class="countdown-label" id="cd-seconds-label">секунд</span>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ЭКРАН 3: Локация (ОЛИВА) -->
-  <section class="screen screen-third">
-    <div class="location-content">
-      <div class="location-label fade-up-item">Локация</div>
-      <div class="location-photo-wrapper fade-up-item delay-1">
-        <svg class="paper-clip" viewBox="0 0 24 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 43C16.5 43 19.5 39.5 19.5 34V12.5C19.5 7.5 16 4 11.5 4C7 4 4 7.5 4 12.5V31.5C4 35 6 37.5 9 37.5C12 37.5 14 35 14 31.5V13C14 11 12.5 9.5 11 9.5C9.5 9.5 8.5 11 8.5 13V31C8.5 32 9 32.5 9.5 32.5C10 32.5 10.5 32 10.5 31V13C10.5 12.3 10.7 11.5 11 11.5C11.3 11.5 12 12.3 12 13V31.5C12 33.5 10.8 35.5 9 35.5C7.2 35.5 6 33.5 6 31.5V12.5C6 9 8.5 6 11.5 6C14.5 6 17.5 9 17.5 12.5V34C17.5 38 15 41 12 41C9 41 6.5 38 6.5 35V17C6.5 16.2 5.9 15.6 5.2 15.6C4.5 15.6 4 16.2 4 17V35C4 40 7.5 43 12 43Z" fill="#f9f6f0" stroke="#d4c3a3" stroke-width="0.6"/></svg>
-        <div class="location-img-container">
-          <img src="wooden.jpeg" alt="Wooden Villa" class="location-img" onerror="this.src='https://placehold.co/800x600/f9f6f0/3a161e?text=Wooden+Villa'; this.onerror=null;">
+        <div class="line line-top"></div>
+
+        <div class="dates-row">
+            <div class="date-item">
+                <div class="date-block">
+                    <span class="date-number from-left-1">21</span><span class="dot">.</span><span class="date-number from-right">07</span><span class="dot">.</span><span class="date-number from-left-2">27</span>
+                </div>
+                <div class="date-label" id="label1">Роспись</div>
+            </div>
+            <div class="date-item">
+                <div class="date-block">
+                    <span class="date-number from-left-1">22</span><span class="dot">.</span><span class="date-number from-right">07</span><span class="dot">.</span><span class="date-number from-left-2">27</span>
+                </div>
+                <div class="date-label" id="label2">Банкет</div>
+            </div>
         </div>
-      </div>
-      <div class="location-name fade-up-item delay-2">Wooden Villa</div>
-      <div class="location-address fade-up-item delay-3">Узлесная ул., 58,<br>агрогородок Колодищи</div>
-      <a href="https://yandex.by/maps/org/wooden_villa/1475842676/?ll=27.808558%2C53.950369&mode=search&sctx=ZAAAAAgBEAAaKAoSCXmu78NBjjtAES%2F6CtKM80pAEhIJVpkprb8l2j8Rd9uF5jqNxj8iBgABAgMEBSgKOABAnQFIAWoCdWGdAc3MzD2gAQCoAQC9AURq%2FVjCAQX0pN6%2FBYICUVdvb2RlbiBWaWxsYSwg0KPQt9C70LXRgdC90LDRjyDRg9C7LiwgNTgsINCw0LPRgNC%2B0LvQvtGA0L7QtNC%2BLog0JrQvtC70L7QtNC40YnQuIoCAJICBjE3MDgxNZoCDGRlc2t0b3AtbWFwcw%3D%3D&sll=27.808558%2C53.950369&sspn=0.012767%2C0.005499&text=Wooden%20Villa%2C%20Узлесная%20ул.%2C%2058%2C%20агрогородок%20Колодищи&z=17" target="_blank" rel="noopener" class="location-btn fade-up-item delay-4">Показать на карте</a>
-    </div>
-  </section>
 
-  <!-- ЭКРАН 4: ТАЙМИНГ (СВЕТЛЫЙ) -->
-  <section class="screen screen-fourth">
-    <div class="timing-section-title fade-up-item">
-      <div class="timing-main-title">Тайминг дня</div>
-    </div>
-    <div class="timing-grid">
-      <div class="timing-item fade-up-item delay-1">
-        <div class="timing-time">15:00</div>
-        <div class="timing-desc">Сбор гостей <span>Встреча и фуршет</span></div>
-      </div>
-      <div class="timing-item fade-up-item delay-2">
-        <div class="timing-time">16:00</div>
-        <div class="timing-desc">Выездная регистрация <span>Торжественная церемония</span></div>
-      </div>
-      <div class="timing-item fade-up-item delay-3">
-        <div class="timing-time">17:00</div>
-        <div class="timing-desc">Начало банкета <span>Праздничный ужин</span></div>
-      </div>
-      <div class="timing-item fade-up-item delay-4">
-        <div class="timing-time">23:00</div>
-        <div class="timing-desc">Завершение вечера <span>Тёплые слова и прощание</span></div>
-      </div>
-    </div>
-  </section>
+        <div class="line line-bottom"></div>
 
-  <!-- ЭКРАН 5: ДРЕСС-КОД (БОРДО) -->
-  <section class="screen screen-fifth">
+        <div class="calendar-pair">
+            <div class="calendar-section" id="calendar1">
+                <div class="calendar-label">Роспись</div>
+                <div class="calendar-month">Июль 2027</div>
+                <div class="calendar-grid">
+                    <div class="weekday">пн</div><div class="weekday">вт</div><div class="weekday">ср</div><div class="weekday">чт</div><div class="weekday">пт</div><div class="weekday">сб</div><div class="weekday">вс</div>
+                    <div class="day empty-day"></div><div class="day empty-day"></div><div class="day empty-day"></div><div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div>
+                    <div class="day">5</div><div class="day">6</div><div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div>
+                    <div class="day">12</div><div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div>
+                    <div class="day">19</div><div class="day">20</div><div class="day special-day"><span class="day-number">21</span><svg class="heart-svg" viewBox="0 0 50 50"><path class="heart-path" d="M25,15 C21,8 11,9 11,18 C11,27 23,36 25,38 C27,36 39,27 39,18 C39,9 29,8 25,15 Z"/></svg></div><div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div>
+                    <div class="day">26</div><div class="day">27</div><div class="day">28</div><div class="day">29</div><div class="day">30</div><div class="day">31</div><div class="day empty-day"></div>
+                </div>
+            </div>
+
+            <div class="calendar-section" id="calendar2">
+                <div class="calendar-label">Банкет</div>
+                <div class="calendar-month">Июль 2027</div>
+                <div class="calendar-grid">
+                    <div class="weekday">пн</div><div class="weekday">вт</div><div class="weekday">ср</div><div class="weekday">чт</div><div class="weekday">пт</div><div class="weekday">сб</div><div class="weekday">вс</div>
+                    <div class="day empty-day"></div><div class="day empty-day"></div><div class="day empty-day"></div><div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div>
+                    <div class="day">5</div><div class="day">6</div><div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div>
+                    <div class="day">12</div><div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div>
+                    <div class="day">19</div><div class="day">20</div><div class="day">21</div><div class="day special-day"><span class="day-number">22</span><svg class="heart-svg" viewBox="0 0 50 50"><path class="heart-path" d="M25,15 C21,8 11,9 11,18 C11,27 23,36 25,38 C27,36 39,27 39,18 C39,9 29,8 25,15 Z"/></svg></div><div class="day">23</div><div class="day">24</div><div class="day">25</div>
+                    <div class="day">26</div><div class="day">27</div><div class="day">28</div><div class="day">29</div><div class="day">30</div><div class="day">31</div><div class="day empty-day"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ЛОКАЦИЯ -->
+<div class="location-section" id="locationSection">
+    <div class="location-bg"></div>
+    <div class="location-card">
+        <div class="icon-scene"><svg class="location-svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#1a1a1a"/></svg></div>
+        <h2 class="h-title anim-fade-up">МЕСТО<br>ПРОВЕДЕНИЯ</h2>
+        <p class="venue-name b-text">Пушкинская усадьба<br>Ленинградская область,<br>пос. Фёдоровское,<br>ул. Зелёная, д. 12</p>
+        <a href="https://yandex.ru/maps/?text=Ленинградская%20область%2C%20пос.%20Фёдоровское%2C%20ул.%20Зелёная%2C%2012" target="_blank" class="btn-maps">Как добраться</a>
+    </div>
+</div>
+
+<!-- ТАЙМИНГ -->
+<section class="timeline-screen" id="timelineScreen">
+    <div class="timeline-container">
+        <h2 class="h-title anim-fade-up">Тайминг</h2>
+        <div class="timeline-middle-line"></div>
+
+        <div class="timeline-day-title">21 июля — Роспись</div>
+        <div class="timeline-list">
+            <div class="timeline-item slide-left">
+                <div class="time">18:00 / 18:20</div>
+                <div class="timeline-desc">Сбор гостей. Начало регистрации</div>
+            </div>
+            <div class="timeline-item slide-left">
+                <div class="time">18:40</div>
+                <div class="timeline-desc">Фотографирование с гостями у ЗАГСа</div>
+            </div>
+            <div class="timeline-item slide-left">
+                <div class="time">20:00</div>
+                <div class="timeline-desc">Окончание вечера</div>
+            </div>
+        </div>
+
+        <div class="timeline-day-title">22 июля — Банкет</div>
+        <div class="timeline-list">
+            <div class="timeline-item slide-right">
+                <div class="time">16:00</div>
+                <div class="timeline-desc">Встреча гостей, фуршет</div>
+            </div>
+            <div class="timeline-item slide-right">
+                <div class="time">17:00</div>
+                <div class="timeline-desc">Выездная церемония</div>
+            </div>
+            <div class="timeline-item slide-right">
+                <div class="time">18:00</div>
+                <div class="timeline-desc">Банкет</div>
+            </div>
+            <div class="timeline-item slide-right">
+                <div class="time">23:00</div>
+                <div class="timeline-desc">Окончание вечера</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ДРЕСС-КОД -->
+<section class="dresscode-screen" id="dresscodeScreen">
     <div class="dresscode-container">
-      <div class="dresscode-title fade-up-item delay-1">Дресс-код</div>
-      <div class="white-rectangle fade-up-item delay-2">
-        <img src="скотч.png" alt="скотч" class="tape-sticker" onerror="this.style.display='none';">
-        <div class="dresscode-text">Будем рады,<br>если вы поддержите цветовую палитру<br>нашей свадьбы при выборе образа.</div>
-
-        <!-- Палитра (10 фото) -->
-        <div class="color-photos-grid">
-          <img src="14.jpg" class="color-photo" alt="Палитра 1" onerror="this.src='https://placehold.co/150x150/3a161e/f9f6f0?text=1';">
-          <img src="Изображение.jpeg" class="color-photo" alt="Палитра 2" onerror="this.src='https://placehold.co/150x150/524c36/f9f6f0?text=2';">
-          <img src="d82737208f49396cbed5a51fbdfb7534.png" class="color-photo" alt="Палитра 3" onerror="this.src='https://placehold.co/150x150/b58388/f9f6f0?text=3';">
-          <img src="6b8c512ad2ae9f7032f009229b15bced.png" class="color-photo" alt="Палитра 4" onerror="this.src='https://placehold.co/150x150/c1b29b/3a161e?text=4';">
-          <img src="fd07f71aa6d02da9e2ae8c7c208a2331.png" class="color-photo" alt="Палитра 5" onerror="this.src='https://placehold.co/150x150/f9f6f0/3a161e?text=5';">
-          <img src="26b9ae56ecaf7560b6dd411900fc10e7.png" class="color-photo" alt="Палитра 6" onerror="this.src='https://placehold.co/150x150/3a161e/f9f6f0?text=6';">
-          <img src="358a5c33b7099ff3307a92ce7a816678.png" class="color-photo" alt="Палитра 7" onerror="this.src='https://placehold.co/150x150/524c36/f9f6f0?text=7';">
-          <img src="c8fe630d198bb94ff002e338f3e6efce.png" class="color-photo" alt="Палитра 8" onerror="this.src='https://placehold.co/150x150/b58388/f9f6f0?text=8';">
-          <img src="5dbd7e0aaaed7dcad2e57a93d142095a.png" class="color-photo" alt="Палитра 9" onerror="this.src='https://placehold.co/150x150/c1b29b/3a161e?text=9';">
-          <img src="Изображение 1.jpeg" class="color-photo" alt="Палитра 10" onerror="this.src='https://placehold.co/150x150/3a161e/f9f6f0?text=10';">
+        <h1 class="h-title anim-fade-up">Дресс-код</h1>
+        <p class="b-text anim-fade-up">Мы очень ждем и готовимся к нашему незабываемому дню! Поддержите нас вашими улыбками и объятиями, а также красивыми нарядами в палитре мероприятия:</p>
+        <div class="color-palette anim-scale">
+            <span class="color-circle color-1"></span>
+            <span class="color-circle color-2"></span>
+            <span class="color-circle color-3"></span>
+            <span class="color-circle color-4"></span>
+            <span class="color-circle color-5"></span>
         </div>
-
-        <!-- Примеры нарядов -->
-        <div class="references-wrapper">
-          <div class="ref-subtitle">Ниже собрали несколько образов для вдохновения</div>
-          <div class="images-row">
-            <img src="e5cae9e12011e28ea6418c47674250dd.jpg" class="ref-image" alt="Пример наряда 1" onerror="this.src='https://placehold.co/300x400/3a161e/f9f6f0?text=1';">
-            <img src="a5d1bfa5376dab8ccce71c17cda1d93c.jpg" class="ref-image" alt="Пример наряда 2" onerror="this.src='https://placehold.co/300x400/524c36/f9f6f0?text=2';">
-            <img src="93e1938ffefa5c7850d59bb6ff7c5267.jpg" class="ref-image" alt="Пример наряда 3" onerror="this.src='https://placehold.co/300x400/3a161e/f9f6f0?text=3';">
-            <img src="257a5848a4bb34a29054b23a2082b9cc.jpg" class="ref-image" alt="Пример наряда 4" onerror="this.src='https://placehold.co/300x400/524c36/f9f6f0?text=4';">
-          </div>
-          <div class="ref-footer-text">
-            Это лишь примеры подходящих оттенков, а не готовые образы, которые нужно повторять.
-          </div>
-        </div>
-      </div>
     </div>
-  </section>
+</section>
 
-  <!-- ЭКРАН 6: ПОЖЕЛАНИЯ (СВЕТЛЫЙ) -->
-  <section class="screen screen-sixth">
-    <div class="wishes-container">
-      <div class="wishes-title fade-up-item delay-1">Пожелания</div>
-      <div class="wishes-text fade-up-item delay-2">Можете не переживать по поводу подарка, мы будем благодарны вашим пожеланиям в конвертах! Многие считают важной деталью дарить цветы на свадьбу, но у нас дома не найдётся столько ваз! Поэтому можете заменить на любую альтернативу (по желанию). И помните, самый ценный подарок для нас — ваше присутствие!</div>
-      <div class="fade-up-item delay-3"><img src="Изображение 3-Photoroom.png" alt="Пожелания" class="gift-image" onerror="this.src='https://placehold.co/400x300/3a161e/f9f6f0?text=Пожелания';"></div>
+<!-- ФОТОГАЛЕРЕЯ -->
+<section class="gallery-screen" id="galleryScreen">
+    <div class="container">
+        <h2 class="h-title anim-fade-up">Фотогалерея</h2>
+        <div class="b-text anim-fade-up">наши моменты</div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="2026-11-27 11.06.34.jpg" alt="Фото 1"></div>
+            <div class="gallery-item"><img src="2026-11-27 11.06.37.jpg" alt="Фото 2"></div>
+            <div class="gallery-item"><img src="2026-11-27 11.06.40.jpg" alt="Фото 3"></div>
+            <div class="gallery-item"><img src="2026-11-27 11.06.44.jpg" alt="Фото 4"></div>
+        </div>
     </div>
-  </section>
+</section>
 
-  <!-- ФИНАЛЬНЫЙ БЛОК: АНКЕТА + КОНТАКТЫ (ОЛИВА) -->
-  <section class="screen screen-final">
-    <div class="final-container">
-      <div class="final-title fade-up-item delay-1">Анкета гостя</div>
-      <div class="final-subtitle fade-up-item delay-2">Пожалуйста, подтвердите своё присутствие до 30 апреля 2027. Это поможет нам в организации праздника!</div>
-
-      <form class="final-form fade-up-item delay-3 pageclip-form"
-            id="guestForm"
-            action="https://send.pageclip.co/PaRFzLKqvhWdX0KHkMCKeuMNyODntfPO/Answers"
-            method="POST">
-
-        <div class="form-group">
-          <label class="form-label" for="field-name">Имя и фамилия</label>
-          <input id="field-name" type="text" name="name" class="form-input" placeholder="Введите имя и фамилию" required>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Планируете ли присутствовать на торжестве?</label>
-          <div class="radio-group">
-            <label class="radio-label"><input type="radio" name="attendance" value="Да, буду" required> Да, буду</label>
-            <label class="radio-label"><input type="radio" name="attendance" value="К сожалению, нет"> К сожалению, нет</label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="field-guests">Количество гостей (включая вас)</label>
-          <select id="field-guests" name="guests" class="form-select">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-            <option value="7">7</option>
-            <option value="8">8</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Планируете ли вы воспользоваться обратным трансфером до Минска?</label>
-          <div class="radio-group">
-            <label class="radio-label"><input type="radio" name="transfer" value="Да, нужен"> Да, нужен</label>
-            <label class="radio-label"><input type="radio" name="transfer" value="Нет, не нужен"> Нет, не нужен</label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Меню напитков (выберите предпочтения)</label>
-          <div class="drinks-grid">
-            <label class="drink-check"><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
-            <label class="drink-check"><input type="checkbox" name="drinks" value="Белое вино"> Белое вино</label>
-            <label class="drink-check"><input type="checkbox" name="drinks" value="Красное вино"> Красное вино</label>
-            <label class="drink-check"><input type="checkbox" name="drinks" value="Водка"> Водка</label>
-            <label class="drink-check"><input type="checkbox" name="drinks" value="Виски"> Виски</label>
-            <label class="drink-check"><input type="checkbox" name="drinks" value="Безалкогольные"> Безалкогольные</label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="field-allergies">Аллергия / непереносимость продуктов (если есть)</label>
-          <textarea id="field-allergies" name="allergies" class="form-textarea" placeholder="Например: орехи, лактоза…"></textarea>
-        </div>
-
-        <button type="submit" class="submit-btn pageclip-form__submit"><span>Отправить</span></button>
-      </form>
-
-      <!-- Кастомное сообщение об успехе (вне формы) -->
-      <div id="formSuccess">
-        <h3>Спасибо!</h3>
-        <p>Ваш ответ принят.<br>Мы вас очень ждём!</p>
-      </div>
-
-      <div class="date-marquee-wrapper fade-up-item delay-4">
-        <div class="date-marquee">
-          <div class="date-marquee-track">
-            <span>28.05.2027</span><span>28.05.2027</span><span>28.05.2027</span><span>28.05.2027</span><span>28.05.2027</span><span>28.05.2027</span><span>28.05.2027</span><span>28.05.2027</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="final-contacts fade-up-item delay-5">
-        <div class="final-contacts-title">Контакты</div>
-        <div class="final-contacts-text">Если у вас возникли вопросы, свяжитесь с нами:</div>
-
-        <div class="contacts-item">
-          <span class="contacts-label">Анатолий</span>
-          <span class="contacts-number"><a href="tel:+375445598350">+375 (44) 559-83-50</a></span>
-        </div>
-
-        <div class="contacts-item">
-          <span class="contacts-label">Наталья</span>
-          <span class="contacts-number"><a href="tel:+375336468883">+375 (33) 646-88-83</a></span>
-        </div>
-
-        <div class="final-wishes" style="margin-top: 16px;">
-          <div class="final-big">Мы вас очень ждем!</div>
-          <div class="final-small">Ваши Наталья и Анатолий</div>
-        </div>
-      </div>
+<!-- ПОЖЕЛАНИЯ -->
+<section class="wishes-screen" id="wishesScreen">
+    <div class="container">
+        <h2 class="h-title anim-fade-up">Пожелания</h2>
+        <p class="b-text anim-fade-up">Ваше присутствие — самый большой подарок для нас. Мы будем благодарны любому знаку внимания. Пусть это будет что-то маленькое или просто тёплые слова в конверте: мы бережно сохраним каждое пожелание, а всё остальное станет вкладом в нашу общую мечту!</p>
     </div>
-  </section>
-</main>
+</section>
 
-<!-- Pageclip JS -->
+<!-- АНКЕТА ГОСТЯ -->
+<section class="rsvp-screen" id="rsvpScreen">
+    <div class="rsvp-container">
+        <h2 class="h-title anim-fade-up">Анкета гостя</h2>
+        <p class="b-text anim-fade-up">Пожалуйста, ответьте на несколько вопросов до 15.06.2027</p>
+
+        <form action="https://send.pageclip.co/owHpEzHkYQNeTt00dISj6MrwMkGJGUDw/Answers"
+              class="pageclip-form"
+              method="post"
+              id="guestForm">
+
+            <div class="form-group anim-fade-up">
+                <label>Ваши имя и фамилия</label>
+                <input type="text" name="name" placeholder="Например, Анна Петрова" required>
+            </div>
+
+            <!-- ✅ НАПИТКИ: чекбоксы без name, всё собирается в один hidden input -->
+            <div class="form-group anim-fade-up">
+                <label>Какие напитки предпочитаете?</label>
+                <div class="checkbox-group" id="drinksCheckboxes">
+                    <label><input type="checkbox" value="Вино белое сухое"> Вино белое сухое</label>
+                    <label><input type="checkbox" value="Вино белое полусладкое"> Вино белое полусладкое</label>
+                    <label><input type="checkbox" value="Вино красное полусладкое"> Вино красное полусладкое</label>
+                    <label><input type="checkbox" value="Вино красное сухое"> Вино красное сухое</label>
+                    <label><input type="checkbox" value="Шампанское сухое"> Шампанское сухое</label>
+                    <label><input type="checkbox" value="Шампанское полусладкое"> Шампанское полусладкое</label>
+                    <label><input type="checkbox" value="Коньяк"> Коньяк</label>
+                    <label><input type="checkbox" value="Водка"> Водка</label>
+                    <label><input type="checkbox" value="Виски"> Виски</label>
+                    <label><input type="checkbox" value="Безалкогольные напитки"> Безалкогольные напитки</label>
+                </div>
+                <!-- Одно поле, куда попадёт строка со всеми выбранными напитками -->
+                <input type="hidden" name="drinks" id="drinksHidden" value="">
+            </div>
+
+            <div class="form-group anim-fade-up">
+                <label>Понадобится ли Вам трансфер до места проведения свадьбы?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="transfer" value="Да"> Да</label>
+                    <label><input type="radio" name="transfer" value="Нет"> Нет</label>
+                </div>
+            </div>
+
+            <div class="form-group anim-fade-up">
+                <label>Будете ли Вы присутствовать на регистрации?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="registration" value="Да"> Да</label>
+                    <label><input type="radio" name="registration" value="Нет"> Нет</label>
+                </div>
+            </div>
+
+            <div class="form-group anim-fade-up">
+                <label>Будете ли Вы присутствовать на банкете?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="banquet" value="Да"> Да</label>
+                    <label><input type="radio" name="banquet" value="Нет"> Нет</label>
+                </div>
+            </div>
+
+            <div class="form-group anim-fade-up">
+                <label>Планируете ли Вы остаться на ночь на территории в арендованном коттедже?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="cottage" value="Да"> Да</label>
+                    <label><input type="radio" name="cottage" value="Нет"> Нет</label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn pageclip-form__submit anim-fade-up"><span>Отправить ответ</span></button>
+        </form>
+
+        <!-- Кастомное сообщение об успехе (вне формы) -->
+        <div id="formSuccess">
+            <h3>Спасибо!</h3>
+            <p>Ваш ответ принят. Мы вас ждём!</p>
+        </div>
+    </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section class="contacts-screen" id="contactsScreen">
+    <div class="container">
+        <h2 class="h-title anim-fade-up">Контакты</h2>
+        <div class="b-text anim-fade-up">остались вопросы?</div>
+
+        <div class="contacts-list">
+            <div class="contact-row anim-fade-up">
+                <div class="contact-role">Дарья</div>
+                <div class="contact-info"><a href="tel:+79310075727">+7 (931) 007-57-27</a></div>
+                <div class="contact-info"><a href="https://t.me/darimia" target="_blank">@darimia</a></div>
+            </div>
+        </div>
+
+        <div class="contacts-divider"></div>
+    </div>
+</section>
+
+<!-- ФИНАЛЬНЫЙ БЛОК -->
+<div class="final-block" id="finalBlock">
+    <div class="final-names">
+        <span class="name-item name-left" id="finalAnna">Анна</span>
+        <span class="ampersand-item">&</span>
+        <span class="name-item name-right" id="finalDmitry">Дмитрий</span>
+    </div>
+    <div class="pre-closing">До скорой встречи!<br>С любовью</div>
+</div>
+
+<audio id="bgAudio" src="Комната культуры нарезка .mp3" preload="metadata"></audio>
+
+<!-- ЛАЙТБОКС -->
+<div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <img src="" alt="Просмотр фото" id="lightboxImg">
+</div>
+
 <script src="https://s.pageclip.co/v1/pageclip.js" charset="utf-8"></script>
 
 <script>
-  (function() {
-    const revealItems = document.querySelectorAll('.fade-up-item');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
-    }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
-    revealItems.forEach(el => observer.observe(el));
+    (function() {
+        // === Анимация первого экрана ===
+        const firstObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => document.getElementById('photoBg')?.classList.add('visible'), 100);
+                    setTimeout(() => document.getElementById('annaName')?.classList.add('visible'), 1400);
+                    setTimeout(() => document.getElementById('dmitryName')?.classList.add('visible'), 1800);
+                    setTimeout(() => document.getElementById('ampersand')?.classList.add('visible'), 2200);
+                    firstObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.1 });
+        firstObserver.observe(document.getElementById('firstScreen'));
 
-    const heroItems = document.querySelectorAll('.hero-fade');
-    const heroObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
-    }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
-    heroItems.forEach(el => heroObserver.observe(el));
+        // === Универсальный наблюдатель .anim-* ===
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const parent = entry.target.parentElement;
+                    const siblings = parent
+                        ? Array.from(parent.querySelectorAll('.anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-scale'))
+                        : [entry.target];
+                    const idx = siblings.indexOf(entry.target);
+                    const delay = Math.min(Math.max(0, idx) * 70, 400);
+                    setTimeout(() => entry.target.classList.add('visible'), delay);
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
 
-    const timingItems = document.querySelectorAll('.timing-item');
-    const timingObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
-    }, { threshold: 0.15 });
-    timingItems.forEach(el => timingObserver.observe(el));
+        document.querySelectorAll('.anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-scale').forEach(el => {
+            fadeObserver.observe(el);
+        });
 
-    function ensureMarquee(containerSelector, trackSelector, minChildren = 12) {
-      const container = document.querySelector(containerSelector);
-      if (!container) return;
-      const track = container.querySelector(trackSelector);
-      if (!track) return;
-      const checkAndClone = () => {
-        const trackWidth = track.scrollWidth;
-        const containerWidth = container.clientWidth;
-        if (trackWidth < containerWidth * 1.8 || track.children.length < minChildren) {
-          const children = Array.from(track.children);
-          const clonesNeeded = Math.ceil((containerWidth * 2) / trackWidth) + 2;
-          for (let i = 0; i < clonesNeeded; i++) {
-            children.forEach(child => track.appendChild(child.cloneNode(true)));
-          }
+        // === Универсальная плавная анимация ===
+        const skipSel = '.anim-fade-up, .anim-fade-left, .anim-fade-right, .anim-scale, ' +
+                        '.date-number, .dot, .date-label, .calendar-section, .music-player, ' +
+                        '.timeline-item, .timeline-day-title, .gallery-item, .line, ' +
+                        '.final-block, .location-section';
+        const skipClosest = '.location-section, .final-block';
+
+        const revealTargets = document.querySelectorAll(
+            '.h-title, .b-text, .form-group, .contact-row, .submit-btn, ' +
+            '.color-circle, .color-palette, ' +
+            '.contacts-divider, .timeline-middle-line'
+        );
+
+        revealTargets.forEach(el => {
+            if (el.matches(skipSel)) return;
+            if (el.closest(skipClosest)) return;
+            if (el.classList.contains('reveal')) return;
+            el.classList.add('reveal');
+        });
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const parent = entry.target.parentElement;
+                    const siblings = parent
+                        ? Array.from(parent.querySelectorAll('.reveal'))
+                        : [entry.target];
+                    const idx = siblings.indexOf(entry.target);
+                    const delay = Math.min(Math.max(0, idx) * 90, 500);
+                    setTimeout(() => entry.target.classList.add('revealed'), delay);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -20px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Приглашение
+        const secondContainer = document.querySelector('.invitation-container');
+        if (secondContainer) {
+            const invitationObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        document.querySelector('.line-top')?.classList.add('visible');
+                        setTimeout(() => document.querySelectorAll('.date-number').forEach(el => el.classList.add('visible')), 300);
+                        setTimeout(() => document.querySelectorAll('.dot').forEach(el => el.classList.add('visible')), 600);
+                        setTimeout(() => {
+                            document.getElementById('label1')?.classList.add('visible');
+                            document.getElementById('label2')?.classList.add('visible');
+                        }, 800);
+                        setTimeout(() => document.querySelector('.line-bottom')?.classList.add('visible'), 1000);
+                        setTimeout(() => document.getElementById('calendar1')?.classList.add('visible'), 1400);
+                        setTimeout(() => document.getElementById('calendar2')?.classList.add('visible'), 1800);
+                        setTimeout(() => document.getElementById('musicPlayer')?.classList.add('visible'), 500);
+                        invitationObserver.disconnect();
+                    }
+                });
+            }, { threshold: 0.2 });
+            invitationObserver.observe(secondContainer);
         }
-      };
-      checkAndClone();
-      window.addEventListener('resize', checkAndClone);
-    }
-    ensureMarquee('.kids-marquee', '.kids-marquee-track');
-    ensureMarquee('.date-marquee', '.date-marquee-track', 8);
 
-    function setAppHeight() {
-      document.documentElement.style.setProperty('--app-height', `${window.innerHeight}px`);
-    }
-    window.addEventListener('resize', setAppHeight);
-    window.addEventListener('orientationchange', setAppHeight);
-    setAppHeight();
-  })();
-
-  /* ============ ФОРМА: Pageclip + кастомное сообщение об успехе ============ */
-  (function() {
-    const guestForm = document.getElementById('guestForm');
-    const formSuccess = document.getElementById('formSuccess');
-
-    if (guestForm && formSuccess) {
-      let handled = false;
-
-      function showSuccess() {
-        if (handled) return;
-        handled = true;
-        guestForm.style.display = 'none';
-        formSuccess.classList.add('is-visible');
-        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-
-      // Основной слушатель — событие Pageclip
-      guestForm.addEventListener('pageclip-form-submit', function(e) {
-        if (e.detail && e.detail.success) {
-          showSuccess();
+        // Локация
+        const locSec = document.getElementById('locationSection');
+        if (locSec) {
+            const locationObserver = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        locSec.classList.add('visible');
+                        locationObserver.disconnect();
+                    }
+                });
+            }, { threshold: 0.3 });
+            locationObserver.observe(locSec);
         }
-      });
 
-      // Fallback — MutationObserver на случай, если Pageclip заменит/поменяет что-то
-      const observer = new MutationObserver(() => {
-        if (guestForm.classList.contains('pageclip-form--success') ||
-            guestForm.classList.contains('pageclip-form__success')) {
-          showSuccess();
-          observer.disconnect();
+        // Тайминг
+        const timeline = document.querySelector('.timeline-container');
+        if (timeline) {
+            const timelineObserver = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        timeline.classList.add('visible');
+                        document.querySelectorAll('.timeline-day-title').forEach(t => t.classList.add('visible'));
+                        document.querySelectorAll('.timeline-item').forEach((item, i) => {
+                            setTimeout(() => item.classList.add('visible'), 200 + i * 180);
+                        });
+                        timelineObserver.disconnect();
+                    }
+                });
+            }, { threshold: 0.3 });
+            timelineObserver.observe(timeline);
         }
-      });
-      observer.observe(guestForm, { attributes: true, childList: true, subtree: true });
-    }
-  })();
 
-  /* ============ ТАЙМЕР ОБРАТНОГО ОТСЧЁТА ============ */
-  (function() {
-    const weddingDate = new Date('2027-05-28T15:00:00+03:00').getTime();
+        // Фотогалерея
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        if (galleryItems.length) {
+            const galleryObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        galleryObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            galleryItems.forEach(item => galleryObserver.observe(item));
+        }
 
-    const daysEl = document.getElementById('cd-days');
-    const daysLabelEl = document.getElementById('cd-days-label');
-    const hoursEl = document.getElementById('cd-hours');
-    const hoursLabelEl = document.getElementById('cd-hours-label');
-    const minutesEl = document.getElementById('cd-minutes');
-    const minutesLabelEl = document.getElementById('cd-minutes-label');
-    const secondsEl = document.getElementById('cd-seconds');
-    const secondsLabelEl = document.getElementById('cd-seconds-label');
+        // Финальный блок
+        const finalBlock = document.getElementById('finalBlock');
+        if (finalBlock) {
+            const finalObserver = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        finalBlock.classList.add('visible');
+                        finalObserver.disconnect();
+                    }
+                });
+            }, { threshold: 0.3 });
+            finalObserver.observe(finalBlock);
+        }
 
-    if (!daysEl) return;
+        // === Лайтбокс ===
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        document.querySelectorAll('.gallery-item img').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+            });
+        });
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            lightboxImg.src = '';
+        }
+        document.getElementById('lightboxClose')?.addEventListener('click', closeLightbox);
+        lightbox?.addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
 
-    function plural(n, one, few, many) {
-      const n10 = n % 10;
-      const n100 = n % 100;
-      if (n10 === 1 && n100 !== 11) return one;
-      if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
-      return many;
-    }
+        // === Скролл кнопка ===
+        document.getElementById('scrollBtn')?.addEventListener('click', () => {
+            document.getElementById('secondScreen')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
 
-    function updateTimer() {
-      const diff = weddingDate - Date.now();
+        // === МУЗЫКА ===
+        const audio = document.getElementById('bgAudio');
+        const player = document.getElementById('musicPlayer');
+        const musicToggle = document.getElementById('musicToggle');
+        const musicText = document.getElementById('musicText');
+        const START_TIME = 0;
 
-      if (diff <= 0) {
-        daysEl.textContent = '00';
-        hoursEl.textContent = '00';
-        minutesEl.textContent = '00';
-        secondsEl.textContent = '00';
-        daysLabelEl.textContent = 'дней';
-        hoursLabelEl.textContent = 'часов';
-        minutesLabelEl.textContent = 'минут';
-        secondsLabelEl.textContent = 'секунд';
-        return;
-      }
+        function seekToStart() {
+            try { audio.currentTime = START_TIME; } catch (err) {}
+        }
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        function startPlayback() {
+            if (audio.readyState >= 1) {
+                seekToStart();
+                audio.play().catch(() => {});
+            } else {
+                audio.addEventListener('loadedmetadata', () => {
+                    seekToStart();
+                    audio.play().catch(() => {});
+                }, { once: true });
+                audio.load();
+            }
+        }
 
-      daysEl.textContent = String(days).padStart(2, '0');
-      hoursEl.textContent = String(hours).padStart(2, '0');
-      minutesEl.textContent = String(minutes).padStart(2, '0');
-      secondsEl.textContent = String(seconds).padStart(2, '0');
+        musicToggle?.addEventListener('click', () => {
+            if (audio.paused) {
+                startPlayback();
+            } else {
+                audio.pause();
+            }
+        });
 
-      daysLabelEl.textContent = plural(days, 'день', 'дня', 'дней');
-      hoursLabelEl.textContent = plural(hours, 'час', 'часа', 'часов');
-      minutesLabelEl.textContent = plural(minutes, 'минута', 'минуты', 'минут');
-      secondsLabelEl.textContent = plural(seconds, 'секунда', 'секунды', 'секунд');
-    }
+        audio.addEventListener('play', () => {
+            player.classList.add('playing');
+            musicText.textContent = "Выключить музыку";
+        });
+        audio.addEventListener('pause', () => {
+            player.classList.remove('playing');
+            musicText.textContent = "Включить музыку";
+        });
 
-    updateTimer();
-    setInterval(updateTimer, 1000);
-  })();
+        audio.addEventListener('ended', () => {
+            audio.currentTime = START_TIME;
+            audio.play().catch(() => {});
+        });
+
+        // === ✅ НАПИТКИ: собираем все выбранные в ОДНО поле drinks ===
+        const drinksCheckboxes = document.querySelectorAll('#drinksCheckboxes input[type="checkbox"]');
+        const drinksHidden = document.getElementById('drinksHidden');
+
+        if (drinksCheckboxes.length && drinksHidden) {
+            const updateDrinksHidden = () => {
+                const selected = Array.from(drinksCheckboxes)
+                    .filter(cb => cb.checked)
+                    .map(cb => cb.value);
+                drinksHidden.value = selected.join(', ');
+            };
+            drinksCheckboxes.forEach(cb => cb.addEventListener('change', updateDrinksHidden));
+            updateDrinksHidden(); // на случай если браузер восстановил состояние формы
+        }
+
+        // === ФОРМА: Pageclip + кастомное сообщение об успехе ===
+        const guestForm = document.getElementById('guestForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        if (guestForm && formSuccess) {
+            let handled = false;
+
+            function showSuccess() {
+                if (handled) return;
+                handled = true;
+                guestForm.style.display = 'none';
+                formSuccess.classList.add('is-visible');
+                formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // Основной слушатель — событие Pageclip
+            guestForm.addEventListener('pageclip-form-submit', function(e) {
+                if (e.detail && e.detail.success) {
+                    showSuccess();
+                }
+            });
+
+            // Fallback — MutationObserver на случай, если Pageclip заменит/поменяет что-то
+            const observer = new MutationObserver(() => {
+                if (guestForm.classList.contains('pageclip-form--success') ||
+                    guestForm.classList.contains('pageclip-form__success')) {
+                    showSuccess();
+                    observer.disconnect();
+                }
+            });
+            observer.observe(guestForm, { attributes: true, childList: true, subtree: true });
+        }
+    })();
 </script>
 </body>
 </html>
